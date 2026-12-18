@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CardFeed from "@/components/home/CardFeed";
+import CardProduto from "@/components/CardProduto";
 import { getPaginaFeed } from "@/lib/home-queries";
 import { getInteracoes } from "@/lib/interacoes-queries";
 import type { Interacao } from "@/lib/interacoes";
 import { supabase } from "@/lib/supabase";
-import type { CursorFeed, ItemFeed } from "@/lib/home";
+import { agruparFeed, type CursorFeed, type ItemFeed } from "@/lib/home";
 
 interface Props {
   itensIniciais: ItemFeed[];
@@ -15,7 +16,8 @@ interface Props {
   favoritos: number[];
 }
 
-// Feed em estilo blog: uma coluna só, na mesma largura dos carrosséis (max-w-6xl), e mais conteúdo (20 itens por vez) aparece conforme o aluno rola.
+// Feed em estilo blog: uma coluna só (max-w-6xl) e mais conteúdo (20 itens por vez) aparece conforme o aluno rola.
+// Os serviços (produtos) que aparecem em sequência ficam juntos numa grade dentro do feed.
 // As próximas páginas vêm do navegador, já com a sessão do aluno.
 export default function FeedHome({
   itensIniciais,
@@ -89,6 +91,8 @@ export default function FeedHome({
     });
   }, [itens]);
 
+  const blocos = useMemo(() => agruparFeed(itens), [itens]);
+
   if (itens.length === 0) return null;
 
   return (
@@ -100,16 +104,28 @@ export default function FeedHome({
         </p>
 
         <ol className="mt-4 flex flex-col gap-5">
-          {itens.map((item) => (
-            <li key={item.chave} className="flex">
-              <CardFeed
-                item={item}
-                fixado={fixados.has(item.chave)}
-                favoritado={item.tipo === "servico" && favoritos.includes(item.servico.id)}
-                interacoes={interacoes}
-              />
-            </li>
-          ))}
+          {blocos.map((bloco) =>
+            bloco.tipo === "grade" ? (
+              <li key={bloco.chave}>
+                <h3 className="text-petroleo text-base font-bold tracking-tight">Serviços de alunos</h3>
+                <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {bloco.servicos.map((s) => (
+                    <li key={s.chave} className="flex">
+                      <CardProduto produto={s.servico} largura="fluida" favoritado={favoritos.includes(s.servico.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={bloco.chave} className="flex">
+                <CardFeed
+                  item={bloco.item}
+                  fixado={fixados.has(bloco.item.chave)}
+                  interacoes={interacoes}
+                />
+              </li>
+            )
+          )}
         </ol>
 
         <div ref={sentinela} aria-hidden="true" className="h-px" />

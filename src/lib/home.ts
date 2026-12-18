@@ -170,6 +170,27 @@ export const itemDeServico = (servico: ServicoResumo): ItemFeed => ({
   servico,
 });
 
+// Blocos do feed: cada item sozinho, ou uma grade com os serviços (produtos) que aparecem em sequência.
+// A ordem do feed não muda: a grade ocupa o lugar do primeiro serviço da sequência.
+export type BlocoFeed =
+  | { tipo: "item"; chave: string; item: ItemFeed }
+  | { tipo: "grade"; chave: string; servicos: Extract<ItemFeed, { tipo: "servico" }>[] };
+
+export function agruparFeed(itens: readonly ItemFeed[]): BlocoFeed[] {
+  const blocos: BlocoFeed[] = [];
+  for (const item of itens) {
+    if (item.tipo !== "servico") {
+      blocos.push({ tipo: "item", chave: item.chave, item });
+      continue;
+    }
+    const ultimo = blocos[blocos.length - 1];
+    if (ultimo?.tipo === "grade") ultimo.servicos.push(item);
+    // A chave da grade é a do primeiro serviço: continua a mesma quando a próxima página de itens chega
+    else blocos.push({ tipo: "grade", chave: `grade:${item.chave}`, servicos: [item] });
+  }
+  return blocos;
+}
+
 // Mais novo primeiro; empate de data desempata pela chave (ordem total, necessária para o cursor)
 export function compararFeed(a: { data: string; chave: string }, b: { data: string; chave: string }): number {
   const da = Date.parse(a.data);

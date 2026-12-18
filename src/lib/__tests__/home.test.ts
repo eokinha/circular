@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   ATALHOS,
+  agruparFeed,
   CHAVE_SEM_AREA,
   LIMITE_CARROSSEL,
   MAX_FIXADOS_FEED,
@@ -353,4 +354,30 @@ test("filtrarPorArea: null devolve todas, uma chave devolve só a área, sem-are
   assert.deepEqual(filtrarPorArea(lista, chaveArea("Saúde")).map((e) => e.id), ["a", "b"]);
   assert.deepEqual(filtrarPorArea(lista, CHAVE_SEM_AREA).map((e) => e.id), ["d"]);
   assert.deepEqual(filtrarPorArea(lista, "inexistente"), []);
+});
+
+test("agruparFeed: serviços em sequência viram uma grade, sem mudar a ordem", () => {
+  const ev = itemDeEvento({ id: "e1", titulo: "E", inicio: "2027-03-10T12:00:00Z", publicada_em: "2027-03-01T00:00:00Z" } as never);
+  const sv = (id: number) => itemDeServico({ id, criado_em: "2027-03-01T00:00:00Z" } as never);
+  const blocos = agruparFeed([ev, sv(1), sv(2), ev.tipo === "evento" ? { ...ev, chave: "evento:e2" } : ev, sv(3)]);
+  assert.deepEqual(
+    blocos.map((b) => (b.tipo === "grade" ? `grade(${b.servicos.length})` : b.item.chave)),
+    ["evento:e1", "grade(2)", "evento:e2", "grade(1)"]
+  );
+  assert.equal(blocos[1].chave, "grade:servico:1");
+});
+
+test("agruparFeed: lista vazia, sem serviço e só serviços", () => {
+  assert.deepEqual(agruparFeed([]), []);
+  const sv = (id: number) => itemDeServico({ id, criado_em: "2027-03-01T00:00:00Z" } as never);
+  const todos = agruparFeed([sv(1), sv(2), sv(3)]);
+  assert.equal(todos.length, 1);
+  assert.equal(todos[0].tipo === "grade" && todos[0].servicos.length, 3);
+});
+
+test("agruparFeed: a grade mantém a mesma chave quando chega mais um serviço", () => {
+  const sv = (id: number) => itemDeServico({ id, criado_em: "2027-03-01T00:00:00Z" } as never);
+  const antes = agruparFeed([sv(1), sv(2)]);
+  const depois = agruparFeed([sv(1), sv(2), sv(3)]);
+  assert.equal(antes[0].chave, depois[0].chave);
 });
