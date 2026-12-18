@@ -1,10 +1,14 @@
 // Título da aba por rota (aplicado no _app). Páginas com título dinâmico (anúncio, perfil, painel,
 // anunciar) definem o próprio <title>, que tem prioridade. Rota nova: adicionar aqui.
-export const TITULO_PADRAO = "Mundinho Universitário (M.U) • Compre e troque com colegas do seu campus";
+export const TITULO_PADRAO = "Mundinho: seu lugar no campus";
 
 const TITULOS_POR_ROTA: Record<string, string> = {
   "/": TITULO_PADRAO,
   "/listagem": "Anúncios do seu campus • Mundinho Universitário",
+  "/eventos": "Eventos • Mundinho Universitário",
+  "/ligas": "Ligas e Núcleos • Mundinho Universitário",
+  "/projetos": "Projetos • Mundinho Universitário",
+  "/servicos": "Serviços • Mundinho Universitário",
   "/login": "Entrar • Mundinho Universitário",
   "/cadastro": "Criar conta • Mundinho Universitário",
   "/esqueci-senha": "Recuperar senha • Mundinho Universitário",

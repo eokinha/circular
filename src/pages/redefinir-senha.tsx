@@ -76,7 +76,7 @@ export default function RedefinirSenhaPage() {
   return (
     <div className="max-w-md mx-auto px-4 py-12">
       <div className="bg-superficie p-8 rounded-card border border-borda">
-        <div className="flex justify-center mb-4"><Logo variante="simbolo" /></div>
+        <div className="flex justify-center mb-4"><Logo /></div>
         <h1 className="text-2xl font-bold text-petroleo mb-6 text-center">Nova senha</h1>
 
         {semToken || linkInvalido ? (
