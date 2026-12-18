@@ -1,4 +1,4 @@
-// Logo da faculdade exibido na Navbar ao lado do Circular, pelo domínio de e-mail da instituição.
+// Logo da faculdade exibido na Navbar ao lado do Mundinho, pelo domínio de e-mail da instituição.
 // Faculdade nova: salvar o arquivo em public/faculdades/ e adicionar o domínio aqui.
 // Sem logo, a Navbar mostra o nome curto (nomeCurtoFaculdade).
 const LOGOS_POR_DOMINIO: Record<string, string> = {

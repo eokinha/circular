@@ -205,7 +205,7 @@ export default function ConversaSuporte({ chamado, equipe = false, onStatus }: P
             const daqui = minha(m);
             const anterior = mensagens[i - 1];
             const novoDia = !anterior || new Date(anterior.criado_em).toDateString() !== new Date(m.criado_em).toDateString();
-            const autor = m.de_equipe ? "Equipe Circular" : equipe ? "Aluno" : "Você";
+            const autor = m.de_equipe ? "Equipe Mundinho" : equipe ? "Aluno" : "Você";
             return (
               <Fragment key={m.cliente_id}>
                 {novoDia && (

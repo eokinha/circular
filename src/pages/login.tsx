@@ -46,8 +46,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
       props: {
         avisoCompartilhado: `Entre com o e-mail da sua faculdade para ver o perfil de ${loja.loja_nome}${campus}.`,
         previa: {
-          titulo: `${loja.loja_nome} no Circular`,
-          descricao: `Anúncios de alunos${campus ? ` do campus ${loja.instituicao_nome}` : " do campus"}. Deixa Circular.`,
+          titulo: `${loja.loja_nome} no Mundinho`,
+          descricao: `Anúncios de alunos${campus ? ` do campus ${loja.instituicao_nome}` : " do campus"}. Deixa circular.`,
           imagem: null,
         },
       },
@@ -62,7 +62,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
       avisoCompartilhado: `Entre com o e-mail da sua faculdade para ver "${anuncio.anuncio_nome}", de ${anuncio.loja_nome}.`,
       previa: {
         titulo: anuncio.anuncio_nome,
-        descricao: `${preco} · ${anuncio.loja_nome}${anuncio.instituicao_nome ? `, ${anuncio.instituicao_nome}` : ""} · Circular`,
+        descricao: `${preco} · ${anuncio.loja_nome}${anuncio.instituicao_nome ? `, ${anuncio.instituicao_nome}` : ""} · Mundinho`,
         imagem: anuncio.imagem_url,
       },
     },
@@ -163,7 +163,7 @@ export default function LoginPage({ avisoCompartilhado, previa }: Props) {
       {previa && (
         <Head>
           <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="Circular" />
+          <meta property="og:site_name" content="Mundinho" />
           <meta property="og:title" content={previa.titulo} />
           <meta property="og:description" content={previa.descricao} />
           {previa.imagem && <meta property="og:image" content={previa.imagem} />}
@@ -279,7 +279,7 @@ export default function LoginPage({ avisoCompartilhado, previa }: Props) {
         </p>
         <p className="mt-2 text-center text-sm text-tinta-sutil">
           Não consegue entrar?{" "}
-          <a href={linkMailtoSuporte("Não consigo entrar no Circular")} className="hover:text-petroleo underline">
+          <a href={linkMailtoSuporte("Não consigo entrar no Mundinho")} className="hover:text-petroleo underline">
             {EMAIL_SUPORTE}
           </a>
         </p>

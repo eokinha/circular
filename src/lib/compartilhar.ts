@@ -1,4 +1,4 @@
-// Links compartilháveis do Circular (QR code, copiar link, WhatsApp):
+// Links compartilháveis do Mundinho (QR code, copiar link, WhatsApp):
 //   loja    → /perfil/{slug}?c={código}&utm_source=qr
 //   anúncio → /anuncio/{id}-{nome}?c={código}&utm_source=qr
 // O código (lojas.codigo_compartilhamento, migração 20) deixa o login mostrar ao visitante de quem é

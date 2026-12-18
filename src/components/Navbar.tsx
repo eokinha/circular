@@ -152,15 +152,15 @@ export default function Navbar() {
 
   return (
     <header className="bg-superficie border-b border-borda sticky top-0 z-30">
-      {/* Os logos (Circular e faculdade) nunca encolhem: quem cede espaço é a busca e depois o nome.
+      {/* Os logos (Mundinho e faculdade) nunca encolhem: quem cede espaço é a busca e depois o nome.
           Até md: duas linhas (logos + ações em cima, busca embaixo). A partir de md: uma linha, com os
           lados de peso igual para a busca ficar no centro da página enquanto couber. */}
       <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-x-4">
-        {/* Circular | logo da faculdade do aluno */}
+        {/* Mundinho | logo da faculdade do aluno */}
         <div className="flex items-center gap-3 shrink-0 md:flex-1 md:basis-0">
           <Link
             href="/"
-            aria-label="Circular — página inicial"
+            aria-label="Mundinho — página inicial"
             className="shrink-0 rounded-controle focus-visible:outline-2 focus-visible:outline-petroleo focus-visible:outline-offset-2"
           >
             <span className="hidden sm:block">

@@ -183,7 +183,7 @@ export default function SecaoTrocas({ produtos = [], favoritos = [], logado = fa
           />
           <div className="lg:col-span-7 flex flex-col items-start gap-3">
             <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-              Não compre novo. Deixa Circular.
+              Não compre novo. Deixa circular.
             </h2>
             <p className="text-white/90 text-base leading-relaxed">
               Livros que você já usou, apostilas de matérias cursadas, calculadoras e jalecos têm valor para quem
@@ -297,7 +297,7 @@ export default function SecaoTrocas({ produtos = [], favoritos = [], logado = fa
 
         {/* Como funciona */}
         <div className="mt-12 pt-8 border-t border-borda">
-          <h3 className="text-center text-lg font-bold text-petroleo mb-6">Como funciona a troca na Circular</h3>
+          <h3 className="text-center text-lg font-bold text-petroleo mb-6">Como funciona a troca no Mundinho</h3>
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {PASSOS.map((passo, i) => (
               <li key={passo.titulo} className="bg-superficie border border-borda rounded-card p-4">

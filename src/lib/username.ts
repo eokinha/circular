@@ -26,7 +26,7 @@ export function problemaUsername(texto: string): string | null {
   if (/^[0-9]+$/.test(u)) return "O nome de usuário precisa ter pelo menos uma letra.";
   if (/^aluno-[0-9]+$/.test(u)) return "Esse formato é reservado aos perfis novos. Escolha outro nome.";
   if (TERMOS_RESERVADOS_NOME.some((termo) => u.includes(termo))) {
-    return "Esse nome usa um termo reservado à equipe do Circular (como Circular, Admin, Suporte ou Oficial).";
+    return "Esse nome usa um termo reservado à equipe do Mundinho (como Circular, Admin, Suporte ou Oficial).";
   }
   return null;
 }

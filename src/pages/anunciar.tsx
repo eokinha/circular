@@ -278,7 +278,7 @@ export default function AnunciarPage({ loja, categorias, produto }: Props) {
   return (
     <>
       <Head>
-        <title>{editando ? "Editar anúncio • Circular" : "Anunciar • Circular"}</title>
+        <title>{editando ? "Editar anúncio • Mundinho Universitário" : "Anunciar • Mundinho Universitário"}</title>
       </Head>
 
       <div className="min-h-screen bg-pagina py-8 sm:py-12">
@@ -309,7 +309,7 @@ export default function AnunciarPage({ loja, categorias, produto }: Props) {
               <div role="status" className="mb-6 p-4 bg-petroleo-50 text-petroleo text-sm rounded-card flex items-start gap-3">
                 <MessageCircle size={20} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                 <p>
-                  Os colegas vão falar com você pelo chat do Circular. Se preferir receber também pelo WhatsApp,
+                  Os colegas vão falar com você pelo chat do Mundinho. Se preferir receber também pelo WhatsApp,
                   cadastre o número no{" "}
                   <Link href="/painel/perfil" className="font-semibold underline">
                     seu perfil

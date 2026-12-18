@@ -21,9 +21,9 @@ export default function Logo({ variante = "completa", cor = "petroleo", classNam
         <path d="M62 73L88 88L90 59Z" fill="currentColor" />
       </svg>
       {variante === "completa" ? (
-        <span className="text-2xl font-bold tracking-tight">Circular</span>
+        <span className="text-2xl font-bold tracking-tight">Mundinho</span>
       ) : (
-        <span className="sr-only">Circular</span>
+        <span className="sr-only">Mundinho</span>
       )}
     </span>
   );

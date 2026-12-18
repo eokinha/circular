@@ -7,7 +7,7 @@ import { caminhoComQuery } from "./paginacao.ts";
 // Endereço único do suporte (mailto: no login, /ajuda, Footer e Política de Privacidade; reply-to dos e-mails)
 export const EMAIL_SUPORTE = "suporte@eokinha.com.br";
 
-export const SITE_CIRCULAR = "https://circular.eokinha.com.br";
+export const SITE_CIRCULAR = "https://mundinho.eokinha.com.br";
 
 export const CATEGORIAS_CHAMADO: { valor: CategoriaChamado; rotulo: string }[] = [
   { valor: "conta", rotulo: "Conta suspensa ou bloqueada" },
@@ -121,12 +121,12 @@ function layout(titulo: string, corpoHtml: string, link: string, rotuloLink: str
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f7f6f3;font-family:Arial,Helvetica,sans-serif;color:#1c2b2f">
 <div style="max-width:560px;margin:0 auto;padding:24px">
 <div style="background:#ffffff;border-radius:16px;padding:24px">
-<p style="margin:0 0 16px;font-weight:bold;color:#0f4c5c;font-size:18px">Circular</p>
+<p style="margin:0 0 16px;font-weight:bold;color:#0f4c5c;font-size:18px">Mundinho</p>
 <h1 style="margin:0 0 16px;font-size:20px;color:#0f4c5c">${escaparHtml(titulo)}</h1>
 ${corpoHtml}
 <p style="margin:24px 0 0"><a href="${escaparHtml(link)}" style="display:inline-block;background:#0f4c5c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${escaparHtml(rotuloLink)}</a></p>
 </div>
-<p style="font-size:12px;color:#55656a;margin:16px 0 0">Este e-mail registra o seu atendimento no Circular. Para conversar com a equipe, use o chat do chamado. Dúvidas: ${EMAIL_SUPORTE}.</p>
+<p style="font-size:12px;color:#55656a;margin:16px 0 0">Este e-mail registra o seu atendimento no Mundinho. Para conversar com a equipe, use o chat do chamado. Dúvidas: ${EMAIL_SUPORTE}.</p>
 </div></body></html>`;
 }
 
@@ -148,11 +148,11 @@ export function emailAberturaAluno(d: DadosChamadoEmail, base = SITE_CIRCULAR): 
   const assunto = `Recebemos seu chamado ${d.protocolo}`;
   const html = layout(
     "Recebemos seu chamado",
-    `<p style="margin:0 0 12px">${escaparHtml(saudacao(d.nome))} A equipe do Circular recebeu o seu pedido e vai responder pelo chat do chamado. Avisamos por aqui quando houver resposta.</p>${linhaProtocolo(d)}`,
+    `<p style="margin:0 0 12px">${escaparHtml(saudacao(d.nome))} A equipe do Mundinho recebeu o seu pedido e vai responder pelo chat do chamado. Avisamos por aqui quando houver resposta.</p>${linhaProtocolo(d)}`,
     link,
     "Acompanhar o chamado"
   );
-  const texto = `${saudacao(d.nome)} A equipe do Circular recebeu o seu pedido e vai responder pelo chat do chamado.\n\n${textoProtocolo(d)}\n\nAcompanhe: ${link}`;
+  const texto = `${saudacao(d.nome)} A equipe do Mundinho recebeu o seu pedido e vai responder pelo chat do chamado.\n\n${textoProtocolo(d)}\n\nAcompanhe: ${link}`;
   return { assunto, html, texto };
 }
 
@@ -177,7 +177,7 @@ export function emailRespostaAluno(d: DadosChamadoEmail & { resposta: string }, 
   const assunto = `Nova resposta no chamado ${d.protocolo}`;
   const html = layout(
     "A equipe respondeu seu chamado",
-    `<p style="margin:0 0 12px">${escaparHtml(saudacao(d.nome))}</p>${linhaProtocolo(d)}<p style="margin:12px 0 0;padding:12px;background:#f7f6f3;border-radius:8px">${paragrafoHtml(d.resposta)}</p><p style="margin:12px 0 0">Para responder, abra o chamado no Circular (respostas a este e-mail não entram no chat).</p>`,
+    `<p style="margin:0 0 12px">${escaparHtml(saudacao(d.nome))}</p>${linhaProtocolo(d)}<p style="margin:12px 0 0;padding:12px;background:#f7f6f3;border-radius:8px">${paragrafoHtml(d.resposta)}</p><p style="margin:12px 0 0">Para responder, abra o chamado no Mundinho (respostas a este e-mail não entram no chat).</p>`,
     link,
     "Abrir o chamado"
   );

@@ -93,7 +93,7 @@ function AnuncioIndisponivel({ nome, loja }: { nome: string; loja: { slug: strin
   return (
     <div className="max-w-xl mx-auto px-4 py-16">
       <Head>
-        <title>Anúncio indisponível • Circular</title>
+        <title>Anúncio indisponível • Mundinho Universitário</title>
       </Head>
       <div className="bg-superficie border border-borda rounded-card p-8 text-center">
         <PackageX size={40} strokeWidth={1.75} className="mx-auto text-petroleo" aria-hidden="true" />
@@ -159,8 +159,8 @@ export default function AnuncioPage({ leitura, favoritos, perguntas, notaVendedo
   return (
     <>
       <Head>
-        <title>{`${anuncio.nome} • Circular`}</title>
-        <meta name="description" content={`${precoTexto} · ${loja.nome} na Circular.`} />
+        <title>{`${anuncio.nome} • Mundinho Universitário`}</title>
+        <meta name="description" content={`${precoTexto} · ${loja.nome} no Mundinho.`} />
       </Head>
 
       <div className="max-w-6xl mx-auto px-4 pt-6 sm:pt-8 pb-16">
@@ -326,7 +326,7 @@ export default function AnuncioPage({ leitura, favoritos, perguntas, notaVendedo
                       <BotaoContato
                         lojaId={loja.id}
                         produtoId={anuncio.id}
-                        mensagem={`Olá! Vi "${anuncio.nome}" na Circular e tenho interesse.`}
+                        mensagem={`Olá! Vi "${anuncio.nome}" no Mundinho e tenho interesse.`}
                         rotulo="WhatsApp"
                         className={`w-full bg-superficie text-petroleo border border-borda-controle hover:border-petroleo rounded-controle px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center gap-2 text-sm font-semibold transition ${FOCO}`}
                       />

@@ -102,7 +102,7 @@ export default function AdminSuportePage({ fila, filtro, chamadoAberto }: Props)
   return (
     <>
       <Head>
-        <title>Suporte • Admin Circular</title>
+        <title>Suporte • Admin Mundinho</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">
@@ -127,7 +127,7 @@ export default function AdminSuportePage({ fila, filtro, chamadoAberto }: Props)
           <h1 className="text-2xl font-bold text-petroleo tracking-tight">Chamados de suporte</h1>
           <p className="text-sm text-tinta-suave mt-1 mb-6">
             O aluno abre o chamado no painel e recebe por e-mail o protocolo, cada resposta da equipe e o aviso de
-            resolvido. A conversa acontece aqui; o aluno vê só &ldquo;Equipe Circular&rdquo;, nunca quem respondeu.
+            resolvido. A conversa acontece aqui; o aluno vê só &ldquo;Equipe Mundinho&rdquo;, nunca quem respondeu.
           </p>
 
           <nav aria-label="Status dos chamados" className="flex gap-2 mb-6 overflow-x-auto no-scrollbar">

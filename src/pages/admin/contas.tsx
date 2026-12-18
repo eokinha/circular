@@ -266,7 +266,7 @@ export default function AdminContasPage({ contas, filtro, busca }: Props) {
   return (
     <>
       <Head>
-        <title>Contas • Admin Circular</title>
+        <title>Contas • Admin Mundinho</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">

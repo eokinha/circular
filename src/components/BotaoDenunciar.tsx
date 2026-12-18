@@ -60,7 +60,7 @@ export default function BotaoDenunciar({ lojaId, produtoId, comentario, mensagem
   if (enviado) {
     return (
       <p role="status" className="text-sm text-tinta-suave">
-        Denúncia enviada. A equipe da Circular vai analisar.
+        Denúncia enviada. A equipe do Mundinho vai analisar.
         {onFechar && (
           <button type="button" onClick={onFechar} className={`ml-2 font-semibold text-petroleo hover:underline rounded-controle ${FOCO}`}>
             Fechar

@@ -1,9 +1,9 @@
-# Circular — Design System 2.0
+# Mundinho — Design System 2.0
 
 Fonte da verdade visual do projeto. Siga estas regras em toda tela nova ou alterada.
 
 ## Marca
-- Nome: **Circular** (só o C maiúsculo). Slogan: "Deixa Circular." Mote: "Circular. Economia no Campus."
+- Nome: **Mundinho Universitário (M.U)**; nome curto na tela e no logo: **Mundinho** (só o M maiúsculo). Slogan: "Deixa circular." Mote: "Mundinho Universitário (M.U). Economia no Campus."
 - Logo em `public/brand/` (`circular-logo.svg`, `circular-simbolo.svg`, `circular-simbolo-branco.svg`). Nas telas use o componente `src/components/Logo.tsx` (símbolo inline + nome na fonte carregada).
 - Voz: colega de curso confiável. "Você"; botões no imperativo; **sem emojis na interface**; erros dizem o próximo passo.
 

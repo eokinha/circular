@@ -32,7 +32,7 @@ export const FAQ: SecaoFaq[] = [
         id: "por-que-email-da-faculdade",
         pergunta: "Por que preciso do e-mail da faculdade?",
         resposta: [
-          "O Circular é só entre alunos. O e-mail da faculdade mostra que você estuda lá e define o seu campus: você vê e negocia com colegas do mesmo campus.",
+          "O Mundinho é só entre alunos. O e-mail da faculdade mostra que você estuda lá e define o seu campus: você vê e negocia com colegas do mesmo campus.",
           "E-mails pessoais (Gmail, Hotmail etc.) não são aceitos no cadastro.",
         ],
       },
@@ -50,15 +50,15 @@ export const FAQ: SecaoFaq[] = [
         pergunta: "Nunca entrei no e-mail da faculdade. E agora?",
         resposta: [
           "Na maioria das faculdades, a senha do e-mail é a mesma do portal do aluno. No primeiro acesso, pode ser pedido para trocar a senha e cadastrar um celular para confirmar que é você.",
-          "Se a senha não funcionar, peça para a secretaria ou o suporte de TI da faculdade redefinir. O Circular não tem acesso ao seu e-mail institucional.",
+          "Se a senha não funcionar, peça para a secretaria ou o suporte de TI da faculdade redefinir. O Mundinho não tem acesso ao seu e-mail institucional.",
         ],
       },
       {
         id: "nao-chegou",
-        pergunta: "O e-mail do Circular não chegou. O que eu faço?",
+        pergunta: "O e-mail do Mundinho não chegou. O que eu faço?",
         resposta: [
           "Espere alguns minutos e confira a pasta de spam ou Lixo Eletrônico. No Outlook, veja também a aba Outros; no Gmail, as abas Promoções e Atualizações.",
-          `Pesquise por "Circular" ou pelo remetente ${REMETENTE_CIRCULAR}.`,
+          `Pesquise por "Mundinho" ou pelo remetente ${REMETENTE_CIRCULAR}.`,
           "Confira se o e-mail foi digitado certo. Na tela depois do cadastro dá para corrigir o endereço ou reenviar o link; no login, quem ainda não confirmou vê o botão Reenviar link de confirmação.",
           "Algumas faculdades seguram e-mails de fora antes de entregar. Se nada chegar depois de reenviar, peça ao suporte de TI da faculdade para liberar o remetente acima.",
         ],
@@ -75,7 +75,7 @@ export const FAQ: SecaoFaq[] = [
       },
       {
         id: "faculdade-fora",
-        pergunta: "Minha faculdade não está no Circular",
+        pergunta: "Minha faculdade não está no Mundinho",
         resposta: [
           "Por enquanto, só alunos das faculdades participantes conseguem se cadastrar. A lista aparece no seletor de faculdades acima e na página inicial.",
           "Estamos abrindo novas faculdades aos poucos.",
@@ -92,7 +92,7 @@ export const FAQ: SecaoFaq[] = [
         pergunta: "Esqueci minha senha",
         resposta: [
           "Em Esqueci minha senha, informe o e-mail da faculdade usado no cadastro. O link para criar uma nova senha chega nesse e-mail.",
-          "Se ele não aparecer, siga as dicas de \"O e-mail do Circular não chegou\".",
+          "Se ele não aparecer, siga as dicas de \"O e-mail do Mundinho não chegou\".",
         ],
         links: [{ href: "/esqueci-senha", texto: "Recuperar senha" }],
       },
@@ -139,8 +139,8 @@ export const FAQ: SecaoFaq[] = [
         id: "como-comprar",
         pergunta: "Como compro ou troco um item?",
         resposta: [
-          "No anúncio, toque em Tenho interesse para abrir uma conversa no chat do Circular com o vendedor, sem expor o telefone de ninguém. Se o vendedor cadastrou WhatsApp, o botão do WhatsApp também aparece. Preço, entrega e pagamento são combinados entre vocês.",
-          "O Circular só conecta alunos: não tem carrinho, não recebe pagamentos e não faz entregas.",
+          "No anúncio, toque em Tenho interesse para abrir uma conversa no chat do Mundinho com o vendedor, sem expor o telefone de ninguém. Se o vendedor cadastrou WhatsApp, o botão do WhatsApp também aparece. Preço, entrega e pagamento são combinados entre vocês.",
+          "O Mundinho só conecta alunos: não tem carrinho, não recebe pagamentos e não faz entregas.",
         ],
       },
       {
@@ -162,7 +162,7 @@ export const FAQ: SecaoFaq[] = [
         id: "avaliar-vendedor",
         pergunta: "Como funciona a avaliação do vendedor?",
         resposta: [
-          "Depois de falar com um vendedor pelo Circular (no chat ou no WhatsApp), você pode dar uma nota de 1 a 5 no perfil dele, com comentário opcional. Cada aluno avalia um vendedor uma vez e pode atualizar a nota depois.",
+          "Depois de falar com um vendedor pelo Mundinho (no chat ou no WhatsApp), você pode dar uma nota de 1 a 5 no perfil dele, com comentário opcional. Cada aluno avalia um vendedor uma vez e pode atualizar a nota depois.",
           "A nota sem comentário vale na hora. O comentário passa pela moderação automática; o que for ofensivo ou suspeito não é publicado.",
           "Você pode apagar sua pergunta ou avaliação quando quiser. Viu um comentário ofensivo ou suspeito de outra pessoa? Toque em Denunciar embaixo dele.",
         ],
@@ -198,7 +198,7 @@ export const FAQ: SecaoFaq[] = [
         pergunta: "O que preciso para anunciar?",
         resposta: [
           "Ter a matrícula verificada. Depois é só tocar em Anunciar, adicionar foto, descrição e preço.",
-          "Os colegas falam com você pelo chat do Circular. O WhatsApp no perfil é opcional: deixe em branco se não quiser expor seu número.",
+          "Os colegas falam com você pelo chat do Mundinho. O WhatsApp no perfil é opcional: deixe em branco se não quiser expor seu número.",
         ],
         links: [{ href: "/anunciar", texto: "Anunciar" }],
       },
@@ -223,7 +223,7 @@ export const FAQ: SecaoFaq[] = [
         pergunta: "Posso anunciar com o nome de uma marca em vez do meu nome?",
         resposta: [
           "Pode. Em Painel → Meus dados, preencha \"Nome de exibição\" (ex.: Bia Doces). Ele aparece no lugar do seu nome nos anúncios, no perfil e no QR code.",
-          "Seu nome e sobrenome continuam na conta e a equipe do Circular sempre vê quem é o aluno por trás do perfil. Quem falar com você pelo WhatsApp vê o seu perfil de lá; pelo chat, só o nome público.",
+          "Seu nome e sobrenome continuam na conta e a equipe do Mundinho sempre vê quem é o aluno por trás do perfil. Quem falar com você pelo WhatsApp vê o seu perfil de lá; pelo chat, só o nome público.",
           "Não vale usar termos que imitem a equipe do site, como Circular, Admin, Suporte ou Oficial. Para voltar a aparecer com seu nome, é só apagar o campo.",
         ],
         links: [{ href: "/painel/perfil", texto: "Abrir meus dados" }],
@@ -283,7 +283,7 @@ export const FAQ: SecaoFaq[] = [
     perguntas: [
       {
         id: "falar-com-a-equipe",
-        pergunta: "Como falo com a equipe do Circular?",
+        pergunta: "Como falo com a equipe do Mundinho?",
         resposta: [
           "Entre na sua conta e abra um chamado em Painel → Suporte. Você conversa com a equipe por ali e recebe no e-mail da faculdade o número do protocolo, o aviso de cada resposta e o resumo quando o atendimento termina.",
           "Vale também para conta suspensa ou bloqueada: o painel continua abrindo e você pode pedir a revisão por um chamado.",

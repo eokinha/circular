@@ -140,7 +140,7 @@ export default function AdminDenunciasPage({ denunciasIniciais }: Props) {
   return (
     <>
       <Head>
-        <title>Denúncias • Admin Circular</title>
+        <title>Denúncias • Admin Mundinho</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">

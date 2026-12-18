@@ -32,7 +32,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async (ctx) => {
 };
 
 const MENSAGEM_FACULDADE_FORA =
-  "Sua faculdade ainda não está no Circular. Use o e-mail institucional de uma das faculdades participantes.";
+  "Sua faculdade ainda não está no Mundinho. Use o e-mail institucional de uma das faculdades participantes.";
 
 export default function CadastroPage({ instituicoes }: Props) {
   const [loading, setLoading] = useState(false);
@@ -237,7 +237,7 @@ export default function CadastroPage({ instituicoes }: Props) {
                   Seu campus: <strong className="text-petroleo">{campusDoEmail.nome}</strong>
                 </>
               ) : (
-                "O domínio do seu e-mail define o seu campus no Circular."
+                "O domínio do seu e-mail define o seu campus no Mundinho."
               )}
             </p>
             <button

@@ -129,7 +129,7 @@ export default function PainelEstudante({
   return (
     <>
       <Head>
-        <title>{`${PAGINAS_PAINEL[abaAtiva].title} • Circular`}</title>
+        <title>{`${PAGINAS_PAINEL[abaAtiva].title} • Mundinho Universitário`}</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">
@@ -149,7 +149,7 @@ export default function PainelEstudante({
                     <strong className="font-semibold">
                       {situacao === "suspensa" && situacaoConta.bloqueado_ate
                         ? `Sua conta está suspensa até ${formatarPrazo(situacaoConta.bloqueado_ate)}.`
-                        : "Sua conta está bloqueada pela equipe do Circular."}
+                        : "Sua conta está bloqueada pela equipe do Mundinho."}
                     </strong>{" "}
                     {situacaoConta.moderacao_motivo && <>Motivo: {situacaoConta.moderacao_motivo}. </>}
                     {situacao === "suspensa"
