@@ -2,14 +2,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   ATALHOS,
+  CHAVE_SEM_AREA,
   LIMITE_CARROSSEL,
   MAX_FIXADOS_FEED,
   TAMANHO_PAGINA_FEED,
+  areaDaEntidade,
   blocoVisivel,
+  chaveArea,
   compararFeed,
   escolherEventosCarrossel,
   eventoEmBreve,
   eventosFixados,
+  filtrarPorArea,
   formatarDataEvento,
   idsCategoriaServicos,
   itemDeEntidade,
@@ -21,6 +25,7 @@ import {
   mapearEventoDePublicacao,
   mapearVaga,
   montarPaginaFeed,
+  opcoesArea,
   rotuloMarca,
   rotuloRemuneracao,
   type EntidadeResumo,
@@ -298,4 +303,54 @@ test("mapearVaga descarta prazo vencido e mantém prazo futuro ou ausente", () =
   assert.equal(mapearVaga({ ...base, vagas_projeto: dados("2027-03-30T00:00:00Z") }, AGORA)?.id, "v1");
   assert.equal(mapearVaga({ ...base, vagas_projeto: dados(null) }, AGORA)?.id, "v1");
   assert.equal(mapearVaga({ ...base, vagas_projeto: null }, AGORA), null);
+});
+
+/* ---------- Filtro por área de atuação ---------- */
+
+function entidadeComArea(id: string, area: string | null, curso: string | null = null): EntidadeResumo {
+  return { ...entidade(id, "2027-03-01T10:00:00Z"), area_academica: area, curso_ou_area: curso };
+}
+
+test("chaveArea ignora acento, maiúscula e espaço sobrando", () => {
+  assert.equal(chaveArea("  Saúde   Coletiva "), "saude coletiva");
+  assert.equal(chaveArea("SAUDE COLETIVA"), "saude coletiva");
+});
+
+test("areaDaEntidade usa area_academica, depois curso_ou_area, e trata vazio como sem área", () => {
+  assert.equal(areaDaEntidade({ area_academica: "Saúde", curso_ou_area: "Medicina" }), "Saúde");
+  assert.equal(areaDaEntidade({ area_academica: null, curso_ou_area: "Medicina" }), "Medicina");
+  assert.equal(areaDaEntidade({ area_academica: "  ", curso_ou_area: null }), null);
+});
+
+test("opcoesArea agrupa variações, ordena em pt-BR e deixa 'Sem área definida' por último", () => {
+  const lista = [
+    entidadeComArea("a", "Saúde"),
+    entidadeComArea("b", "saude "),
+    entidadeComArea("c", "Engenharia"),
+    entidadeComArea("d", null),
+    entidadeComArea("e", "Álgebra e Computação"),
+  ];
+  const opcoes = opcoesArea(lista);
+  assert.deepEqual(
+    opcoes.map((o) => [o.rotulo, o.total]),
+    [
+      ["Álgebra e Computação", 1],
+      ["Engenharia", 1],
+      ["Saúde", 2],
+      ["Sem área definida", 1],
+    ]
+  );
+  assert.equal(opcoes[3].chave, CHAVE_SEM_AREA);
+});
+
+test("opcoesArea é vazia quando não há entidades", () => {
+  assert.deepEqual(opcoesArea([]), []);
+});
+
+test("filtrarPorArea: null devolve todas, uma chave devolve só a área, sem-area devolve as sem área", () => {
+  const lista = [entidadeComArea("a", "Saúde"), entidadeComArea("b", "saude"), entidadeComArea("c", "Direito"), entidadeComArea("d", null)];
+  assert.equal(filtrarPorArea(lista, null).length, 4);
+  assert.deepEqual(filtrarPorArea(lista, chaveArea("Saúde")).map((e) => e.id), ["a", "b"]);
+  assert.deepEqual(filtrarPorArea(lista, CHAVE_SEM_AREA).map((e) => e.id), ["d"]);
+  assert.deepEqual(filtrarPorArea(lista, "inexistente"), []);
 });

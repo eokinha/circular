@@ -256,6 +256,60 @@ export function rotuloMarca(
   return null;
 }
 
+/* ---------- Filtro por área de atuação (Ligas e Núcleos) ---------- */
+
+export const CHAVE_SEM_AREA = "sem-area";
+
+export interface OpcaoArea {
+  chave: string;
+  rotulo: string;
+  total: number;
+}
+
+// A área de atuação é texto livre (até 120 caracteres): "Saúde", "saude " e "SAÚDE" contam como a mesma área
+export function chaveArea(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+export function areaDaEntidade(e: Pick<EntidadeResumo, "area_academica" | "curso_ou_area">): string | null {
+  const texto = (e.area_academica ?? e.curso_ou_area)?.trim();
+  return texto ? texto : null;
+}
+
+// Opções do filtro, só com as áreas que existem de fato; "Sem área definida" vem por último, se houver
+export function opcoesArea(entidades: readonly EntidadeResumo[]): OpcaoArea[] {
+  const porChave = new Map<string, OpcaoArea>();
+  let semArea = 0;
+  for (const e of entidades) {
+    const area = areaDaEntidade(e);
+    if (!area) {
+      semArea += 1;
+      continue;
+    }
+    const chave = chaveArea(area);
+    const atual = porChave.get(chave);
+    if (atual) atual.total += 1;
+    else porChave.set(chave, { chave, rotulo: area.replace(/\s+/g, " "), total: 1 });
+  }
+  const opcoes = [...porChave.values()].sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt-BR"));
+  if (semArea > 0) opcoes.push({ chave: CHAVE_SEM_AREA, rotulo: "Sem área definida", total: semArea });
+  return opcoes;
+}
+
+// chave null = todas
+export function filtrarPorArea(entidades: readonly EntidadeResumo[], chave: string | null): EntidadeResumo[] {
+  if (chave === null) return [...entidades];
+  return entidades.filter((e) => {
+    const area = areaDaEntidade(e);
+    return chave === CHAVE_SEM_AREA ? area === null : area !== null && chaveArea(area) === chave;
+  });
+}
+
 export function rotuloTipoEntidade(tipo: TipoEntidade): string {
   return tipo === "liga" ? "Liga" : tipo === "nucleo" ? "Núcleo" : "Projeto";
 }

@@ -75,3 +75,11 @@ Categorias de serviço (banco): "Serviços" (id 17, pai) e as filhas 37 a 42 (Au
 - As consultas com junção (PostgREST) não puderam ser executadas aqui (precisam de um aluno logado). A conferência real é no preview, logado como Lucas.
 - `HeroSection`, `SecaoTrocas` e `public/hero/` ficaram sem uso na home; remoção em limpeza posterior.
 - Os eventos e projetos de teste são fictícios (etiqueta "Fictício"); remoção com `docs/mundinho/remover-ficticios.sql`, que exige "sim".
+
+## Filtro por área de atuação (página Ligas e Núcleos)
+
+- Em `/ligas` aparece uma fileira de botões: **Todas** + uma por área existente + **Sem área definida** (se houver ligas sem área). Clicar na área ativa de novo volta para Todas.
+- A área vem de `entidades.area_academica`; se vazia, usa `curso_ou_area`. É texto livre, então "Saúde", "saude " e "SAÚDE" contam como a mesma área (sem acento, sem diferença de maiúscula).
+- Sem mudança de banco: as opções saem das até 60 entidades já carregadas e o filtro roda no navegador. Se as ligas passarem de 60, o filtro passa a ser feito na consulta.
+- O filtro só aparece quando há mais de um grupo para escolher. Hoje LACITE e NITE (fictícias) não têm área preenchida, então ele fica escondido até alguma ter.
+- Lógica pura e testada em `src/lib/home.ts` (`chaveArea`, `areaDaEntidade`, `opcoesArea`, `filtrarPorArea`); botões em `src/components/home/FiltroArea.tsx`.
