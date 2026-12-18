@@ -64,3 +64,23 @@ FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE n.nspname = 'public'
   AND pg_get_functiondef(p.oid) ~* '\m(cpf|telefone|password)\M';
 ```
+
+
+## 5. Resultado da leitura no banco (2026-12-18, autorizada pelo Lucas)
+
+Feita só com `SELECT` de contagem em `public.usuarios`, sem mostrar valores e sem alterar nada. Projeto Supabase `circular`.
+
+| Medida | Total |
+|---|---|
+| Contas na tabela `usuarios` | 7 |
+| Contas com **CPF** preenchido | 5 |
+| Contas com **telefone** preenchido | 5 |
+| Contas com CPF **ou** telefone | 5 |
+| Contas com CPF **e** telefone | 5 |
+| Dessas 5, contas com e-mail `@example.com` (contas fictícias da carga fria) | 5 |
+| Contas **reais** com CPF | 0 |
+| Contas com `password` preenchido (campo legado) | 5 |
+| Contas com matrícula | 5 |
+
+Leitura: os 5 registros com CPF, telefone, senha legada e matrícula são as contas fictícias das lojas 1 a 5. **Nenhuma conta de aluno real guarda CPF ou telefone.**
+Isso reduz o risco LGPD, mas as colunas continuam existindo e a RPC `meu_usuario` ainda devolve `cpf`. Remover coluna ou limpar esses 5 registros continua dependendo de "sim" separado (B6), com backup. Observação: se a carga fria for apagada no futuro, esses 5 registros saem junto; por ora ficam, porque o Lucas escolheu deixar vencer.
