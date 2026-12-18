@@ -18,15 +18,15 @@ Nenhuma consulta ao banco é feita para visitante (as tabelas novas nem têm ace
 | 3 | Carrossel **Eventos da semana** | eventos que começam nos próximos 7 dias, do mais próximo ao mais distante | `/eventos` |
 | 4 | Carrossel **Projetos com vagas** | vagas abertas de projetos, mais recentes primeiro | `/projetos` |
 | 5 | Carrossel **Serviços** | anúncios de alunos nas categorias de serviço, mais novos primeiro | `/servicos` |
-| 6 | **Novidades do campus** (feed) | evento, vaga, nova liga/núcleo e serviço, misturados | botão "Ver mais" |
+| 6 | **Novidades do campus** (feed, estilo blog) | evento, vaga, nova liga/núcleo e serviço, misturados, numa coluna só | rolagem infinita |
 
 O atalho Mercado leva a `/listagem` (anúncios de produtos, sem função nova).
 
 ### Regras
 - **Bloco vazio some** (carrossel e feed). Se tudo estiver vazio, aparece uma mensagem com o botão "Ver o Mercado".
-- **Carrossel: no máximo 10 itens** e link "Ver todos" no cabeçalho.
+- **Carrossel: no máximo 10 itens** e link "Ver todos" no cabeçalho. A faixa rola por dentro da largura do conteúdo (`max-w-6xl`) e nunca passa da largura da página; em telas médias e grandes aparecem setas quando há mais de 4 cards.
 - **Eventos da semana**: se não houver evento nos próximos 7 dias, o bloco vira **Próximos eventos** (os mais próximos, até 10), para não sumir à toa. Evento já passado nunca aparece.
-- **Feed: 20 por página**, ordenado por **data de publicação** (mais novo primeiro). Paginação por cursor `(data, chave)`, sem repetir nem pular item. O "Ver mais" busca a próxima página no navegador.
+- **Feed: 20 por página**, ordenado por **data de publicação** (mais novo primeiro). Paginação por cursor `(data, chave)`, sem repetir nem pular item. **Estilo blog: uma coluna só (`max-w-xl`), com mais conteúdo surgindo conforme o aluno rola** (rolagem infinita: ao chegar perto do fim, o navegador busca os próximos 20). Se a busca falhar, aparece "Tentar de novo"; no fim aparece "Isso é tudo por enquanto". Evento no feed mostra capa (se houver) e descrição.
 - **Destaque de evento próximo**: na primeira página, até 3 eventos que começam em até 7 dias sobem para o topo (borda petróleo e etiqueta "Em breve"). Eles ocupam vagas dos 20 e não se repetem nas páginas seguintes.
 - Data do item no feed: evento e vaga = `publicacoes.publicada_em`; liga/núcleo = `entidades.criado_em`; serviço = `produtos.criado_em`.
 - Vaga com `prazo` vencido não aparece, mesmo que ainda esteja "publicada" no banco.

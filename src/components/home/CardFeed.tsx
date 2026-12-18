@@ -20,6 +20,11 @@ export default function CardFeed({ item, fixado = false, favoritado = false }: P
     case "entidade":
       return <CardEntidade entidade={item.entidade} largura="fluida" />;
     case "servico":
-      return <CardProduto produto={item.servico} largura="fluida" favoritado={favoritado} />;
+      // Foto de anúncio é quadrada: numa coluna de blog ela ficaria enorme, então o card tem largura limitada
+      return (
+        <div className="w-full max-w-xs mx-auto">
+          <CardProduto produto={item.servico} largura="fluida" favoritado={favoritado} />
+        </div>
+      );
   }
 }

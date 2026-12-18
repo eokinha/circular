@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import CardFeed from "@/components/home/CardFeed";
 import { getPaginaFeed } from "@/lib/home-queries";
 import { supabase } from "@/lib/supabase";
@@ -13,7 +13,8 @@ interface Props {
   favoritos: number[];
 }
 
-// Feed misturado: 20 itens por vez; as próximas páginas vêm do navegador, já com a sessão do aluno
+// Feed em estilo blog: uma coluna só, e mais conteúdo (20 itens por vez) aparece conforme o aluno rola.
+// As próximas páginas vêm do navegador, já com a sessão do aluno.
 export default function FeedHome({
   itensIniciais,
   cursorInicial,
@@ -25,14 +26,15 @@ export default function FeedHome({
   const [itens, setItens] = useState(itensIniciais);
   const [cursor, setCursor] = useState(cursorInicial);
   const [fixados, setFixados] = useState(() => new Set(fixadosIniciais));
-  const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState(false);
+  const carregando = useRef(false);
+  const [mostrandoCarga, setMostrandoCarga] = useState(false);
+  const sentinela = useRef<HTMLDivElement>(null);
 
-  if (itens.length === 0) return null;
-
-  async function verMais() {
-    if (!cursor || carregando) return;
-    setCarregando(true);
+  const carregarMais = useCallback(async () => {
+    if (!cursor || carregando.current) return;
+    carregando.current = true;
+    setMostrandoCarga(true);
     setErro(false);
     try {
       const pagina = await getPaginaFeed(supabase, campusId, {
@@ -50,16 +52,37 @@ export default function FeedHome({
     } catch {
       setErro(true);
     } finally {
-      setCarregando(false);
+      carregando.current = false;
+      setMostrandoCarga(false);
     }
-  }
+  }, [cursor, fixados, campusId, idsServicos]);
+
+  // Quando o fim do feed chega perto da tela, busca a próxima página.
+  // Com erro, para de tentar sozinho (o aluno usa o botão), para não ficar num laço.
+  useEffect(() => {
+    const el = sentinela.current;
+    if (!el || !cursor || erro) return;
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (entradas[0]?.isIntersecting) void carregarMais();
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, [cursor, erro, carregarMais]);
+
+  if (itens.length === 0) return null;
 
   return (
-    <section aria-label="Novidades do campus" className="py-4">
-      <div className="max-w-6xl mx-auto px-4">
+    <section aria-label="Novidades do campus" className="py-6">
+      <div className="max-w-xl mx-auto px-4">
         <h2 className="text-petroleo text-lg sm:text-xl font-bold tracking-tight">Novidades do campus</h2>
-        <p className="text-tinta-suave text-sm mt-0.5">Eventos, vagas, novas ligas e serviços, do mais recente ao mais antigo.</p>
-        <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <p className="text-tinta-suave text-sm mt-0.5">
+          Eventos, vagas, novas ligas e serviços, do mais recente ao mais antigo.
+        </p>
+
+        <ol className="mt-4 flex flex-col gap-5">
           {itens.map((item) => (
             <li key={item.chave} className="flex">
               <CardFeed
@@ -69,25 +92,26 @@ export default function FeedHome({
               />
             </li>
           ))}
-        </ul>
+        </ol>
 
-        {erro && (
-          <p role="alert" className="text-perigo text-sm text-center mt-4">
-            Não deu para carregar agora. Tente de novo.
-          </p>
-        )}
-        {cursor && (
-          <div className="mt-6 flex justify-center">
-            <button
-              type="button"
-              onClick={verMais}
-              disabled={carregando}
-              className="bg-superficie text-petroleo border border-borda-controle hover:border-petroleo rounded-controle transition px-5 py-2.5 min-h-[44px] text-sm font-semibold disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-petroleo focus-visible:outline-offset-2"
-            >
-              {carregando ? "Carregando..." : "Ver mais"}
-            </button>
-          </div>
-        )}
+        <div ref={sentinela} aria-hidden="true" className="h-px" />
+
+        <div className="mt-6 text-center" aria-live="polite">
+          {mostrandoCarga && <p className="text-tinta-suave text-sm">Carregando mais novidades...</p>}
+          {erro && (
+            <div role="alert" className="flex flex-col items-center gap-3">
+              <p className="text-perigo text-sm">Não deu para carregar agora.</p>
+              <button
+                type="button"
+                onClick={() => void carregarMais()}
+                className="bg-superficie text-petroleo border border-borda-controle hover:border-petroleo rounded-controle transition px-5 py-2.5 min-h-[44px] text-sm font-semibold focus-visible:outline-2 focus-visible:outline-petroleo focus-visible:outline-offset-2"
+              >
+                Tentar de novo
+              </button>
+            </div>
+          )}
+          {!cursor && !erro && <p className="text-tinta-sutil text-sm">Isso é tudo por enquanto.</p>}
+        </div>
       </div>
     </section>
   );
