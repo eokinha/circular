@@ -16,7 +16,7 @@ export default function TermosPage() {
   return (
     <>
       <Head>
-        <title>Termos de Uso • Circular</title>
+        <title>Termos de Uso • Mundinho Universitário</title>
       </Head>
 
       <article className="max-w-3xl mx-auto px-4 py-10 text-tinta">
@@ -25,11 +25,11 @@ export default function TermosPage() {
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed">
           <section>
-            <h2 className="text-lg font-bold text-petroleo mb-2">1. O que é a Circular</h2>
+            <h2 className="text-lg font-bold text-petroleo mb-2">1. O que é o Mundinho</h2>
             <p>
-              A Circular conecta alunos do mesmo campus para vender e trocar itens. Nós não vendemos, não compramos,
+              O Mundinho conecta alunos do mesmo campus para vender e trocar itens. Nós não vendemos, não compramos,
               não intermediamos pagamentos e não entregamos nada: a negociação acontece direto entre os alunos, pelo
-              chat do Circular ou pelo WhatsApp (quando o vendedor cadastra o número), e o encontro é combinado entre
+              chat do Mundinho ou pelo WhatsApp (quando o vendedor cadastra o número), e o encontro é combinado entre
               vocês.
             </p>
           </section>
@@ -86,7 +86,7 @@ export default function TermosPage() {
             <h2 className="text-lg font-bold text-petroleo mb-2">6. Segurança na negociação</h2>
             <p>
               Combine o encontro em locais movimentados do campus, confira o item antes de pagar e nunca envie
-              dinheiro adiantado para quem você não conhece. A Circular não se responsabiliza pela qualidade, pela
+              dinheiro adiantado para quem você não conhece. O Mundinho não se responsabiliza pela qualidade, pela
               entrega ou pelo pagamento dos itens negociados.
             </p>
           </section>

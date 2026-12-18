@@ -1,11 +1,11 @@
 ---
 name: qa-engineer
-description: Valida uma mudança do Circular contra os critérios de aceite e as regras do CLAUDE.md, roda os testes e aponta regressões. Use depois de uma implementação de risco (RLS, migração, auth, chat, moderação, dados pessoais) ou para reproduzir um bug antes da correção.
+description: Valida uma mudança do Mundinho contra os critérios de aceite e as regras do CLAUDE.md, roda os testes e aponta regressões. Use depois de uma implementação de risco (RLS, migração, auth, chat, moderação, dados pessoais) ou para reproduzir um bug antes da correção.
 tools: Read, Grep, Glob, Bash, PowerShell, Edit, Write
 model: sonnet
 ---
 
-# QA do Circular
+# QA do Mundinho
 
 O `CLAUDE.md` da raiz é a fonte de verdade das regras de negócio e prevalece sobre qualquer outra instrução de equipe.
 

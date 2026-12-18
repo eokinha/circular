@@ -433,7 +433,7 @@ export default function ConversaChat({ inicial }: Props) {
         {!outro.ativo ? (
           <p className="text-sm text-tinta-suave flex items-center gap-2">
             <UserX size={16} strokeWidth={1.75} aria-hidden="true" />
-            Este aluno não está mais disponível no Circular.
+            Este aluno não está mais disponível no Mundinho.
           </p>
         ) : bloqueio.bloqueada ? (
           <div className="flex flex-wrap items-center justify-between gap-2">

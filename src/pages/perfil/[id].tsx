@@ -154,8 +154,8 @@ export default function PerfilPublicoPage({
   return (
     <>
       <Head>
-        <title>{`${nomeExibicao} • Circular`}</title>
-        <meta name="description" content={`Anúncios e itens para troca de ${nomeExibicao} na Circular.`} />
+        <title>{`${nomeExibicao} • Mundinho Universitário`}</title>
+        <meta name="description" content={`Anúncios e itens para troca de ${nomeExibicao} no Mundinho.`} />
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">
@@ -242,7 +242,7 @@ export default function PerfilPublicoPage({
                   {!ehDono && mesmoCampus && temWhatsapp && (
                     <BotaoContato
                       lojaId={perfil.id}
-                      mensagem={`Olá, ${perfil.nome}! Vi seu perfil na Circular e quero saber mais sobre seus anúncios.`}
+                      mensagem={`Olá, ${perfil.nome}! Vi seu perfil no Mundinho e quero saber mais sobre seus anúncios.`}
                       rotulo="Falar no WhatsApp"
                       className={`w-full md:w-auto bg-acao hover:bg-acao-hover text-white font-semibold text-sm px-4 py-2.5 min-h-[44px] rounded-controle transition inline-flex items-center justify-center gap-2 ${FOCO}`}
                     />
@@ -256,7 +256,7 @@ export default function PerfilPublicoPage({
 
               <dl className="mt-6 pt-5 border-t border-borda grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
-                  { Icone: Calendar, rotulo: "Na Circular", valor: formatarTempoPlataforma(dataRegistro), cor: "text-tinta" },
+                  { Icone: Calendar, rotulo: "No Mundinho", valor: formatarTempoPlataforma(dataRegistro), cor: "text-tinta" },
                   { Icone: Package, rotulo: "Anúncios ativos", valor: `${produtos.length}`, cor: "text-tinta" },
                   { Icone: Repeat, rotulo: "Aceitam troca", valor: `${produtosTroca.length}`, cor: "text-troca-texto" },
                 ].map(({ Icone, rotulo, valor, cor }) => (

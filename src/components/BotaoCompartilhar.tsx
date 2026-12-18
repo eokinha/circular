@@ -136,7 +136,7 @@ export default function BotaoCompartilhar({ tipo, codigo, nomeLoja, ehDono, slug
         await gerarCartao(
           ehAnuncio
             ? { url, titulo: anuncio.nome, legenda: `${anuncio.precoTexto} · ${nomeLoja}`, foto: anuncio.imagemUrl }
-            : { url, titulo: nomeLoja, legenda: "Anúncios no Circular · Deixa Circular.", foto: null }
+            : { url, titulo: nomeLoja, legenda: "Anúncios no Mundinho · Deixa circular.", foto: null }
         )
       );
     } catch {
@@ -169,10 +169,10 @@ export default function BotaoCompartilhar({ tipo, codigo, nomeLoja, ehDono, slug
 
   async function compartilhar() {
     const texto = ehAnuncio
-      ? `Olha esse anúncio no Circular: ${anuncio.nome} (${anuncio.precoTexto})`
+      ? `Olha esse anúncio no Mundinho: ${anuncio.nome} (${anuncio.precoTexto})`
       : ehDono
-        ? `Confira meus anúncios no Circular: ${nomeLoja}`
-        : `Confira os anúncios de ${nomeLoja} no Circular`;
+        ? `Confira meus anúncios no Mundinho: ${nomeLoja}`
+        : `Confira os anúncios de ${nomeLoja} no Mundinho`;
     if (navigator.share) {
       try {
         await navigator.share({ title: nomeBase, text: texto, url: link });

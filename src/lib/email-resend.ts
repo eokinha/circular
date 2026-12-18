@@ -2,7 +2,7 @@
 // Sem RESEND_API_KEY o envio é pulado com log: o chamado funciona igual, só sem o e-mail.
 import { EMAIL_SUPORTE, type EmailMontado } from "@/lib/suporte";
 
-const REMETENTE = "Circular <nao-responda@eokinha.com.br>";
+const REMETENTE = "Mundinho Universitário <nao-responda@eokinha.com.br>";
 
 // Caixa da equipe que recebe o aviso de chamado novo (padrão: o endereço público do suporte)
 export function emailDaEquipe(): string {

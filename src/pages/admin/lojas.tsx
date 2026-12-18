@@ -169,7 +169,7 @@ export default function AdminLojasPage({ estado, lojas: paginaLojas, produtos: p
   return (
     <>
       <Head>
-        <title>Lojas e destaques • Admin Circular</title>
+        <title>Lojas e destaques • Admin Mundinho</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">

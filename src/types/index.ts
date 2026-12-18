@@ -313,7 +313,7 @@ export interface AvaliacaoVendedor {
 export interface ResumoAvaliacoes {
   media: number | null;
   total: number;
-  pode_avaliar: boolean; // já falou com o vendedor pelo Circular (chat ou WhatsApp) e não é o dono
+  pode_avaliar: boolean; // já falou com o vendedor pelo Mundinho (chat ou WhatsApp) e não é o dono
   minha: { id: number; nota: number; comentario: string | null; status: StatusModeracao } | null;
   avaliacoes: AvaliacaoVendedor[]; // publicadas, sem a do próprio aluno
 }

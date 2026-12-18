@@ -36,7 +36,7 @@ export default function PaginaConversa({ conversa, conversas }: Props) {
   return (
     <>
       <Head>
-        <title>{`${conversa.outro.nome} • Mensagens • Circular`}</title>
+        <title>{`${conversa.outro.nome} • Mensagens • Mundinho Universitário`}</title>
       </Head>
       <CaixaEntrada conversasIniciais={conversas} meuId={conversa.meu_id} conversaAtivaId={conversa.id}>
         <ConversaChat key={conversa.id} inicial={conversa} />

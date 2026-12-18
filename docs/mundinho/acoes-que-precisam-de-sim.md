@@ -1,5 +1,18 @@
 # Ações que precisam do "sim" do Lucas (uma a uma)
 
+## Status em 2026-12-18 (depois do "sim" do Lucas via Jarvis)
+| Ação | Situação |
+|---|---|
+| Migrações 36 e 37 no Supabase (substituem B2, B3, B7, B8) | **FEITO** (testadas antes em transação desfeita, 41/41) |
+| Bucket privado `comprovacoes-entidades` | **FEITO** |
+| Carga inicial (C-i0, C-i1, C-i2): LACITE e NITE `[Temporário]`; projetos e eventos `[Fictício]` | **FEITO** (`seed-inicial.sql`) |
+| A1 marca no código, A6 host no código, A7 remetente e templates (arquivos) | **FEITO no código** (branch); painel do Supabase Auth e Resend: ver relatório final |
+| D1 push da branch, D2 merge na main, A3 renomear repositório, renomear projeto na Vercel | ver relatório final |
+| Cloudflare / `circular.eokinha.com.br` | **NÃO tocado** (ajuste pendente do Lucas) |
+| 180 anúncios antigos (C1) | **NÃO tocados**; vencem sozinhos em 2026-12-30 |
+
+(O texto abaixo é o histórico original da etapa de planejamento.)
+
 Regra desta etapa: **nada abaixo foi executado**. Cada linha pede o "sim" separado, com o passo a passo antes.
 Branch de trabalho: `feat/mundinho-fase0` (só local; não foi enviada ao GitHub).
 

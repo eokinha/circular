@@ -67,7 +67,7 @@ export default function AdminComentariosPage({ itensIniciais }: Props) {
   return (
     <>
       <Head>
-        <title>Comentários • Admin Circular</title>
+        <title>Comentários • Admin Mundinho</title>
       </Head>
 
       <div className="min-h-screen bg-pagina pb-16">

@@ -128,7 +128,7 @@ export function problemaNomeExibicao(nome: string): string | null {
   }
   const semAcento = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (TERMOS_RESERVADOS_NOME.some((termo) => semAcento.includes(termo))) {
-    return "Esse nome usa um termo reservado à equipe do Circular (como Circular, Admin, Suporte ou Oficial).";
+    return "Esse nome usa um termo reservado à equipe do Mundinho (como Circular, Admin, Suporte ou Oficial).";
   }
   return null;
 }

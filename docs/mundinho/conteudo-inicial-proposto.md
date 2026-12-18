@@ -16,7 +16,7 @@ Nunca invento contato, logo ou responsável. Os 180 anúncios da carga fria venc
 | # | Entidade | Tipo | Nome (informado pelo Lucas) | Responsável inicial | Marca | O que falta (fica `[Temporário]`) |
 |---|---|---|---|---|---|---|
 | E1 | LACITE | liga | `LACITE` | **Lucas** | `[Temporário]` | nome por extenso, descrição, curso/área, logo, contato público (Instagram/e-mail), responsáveis reais, coordenador, comprovação |
-| E2 | NITE | liga | `NITE` | **Lucas** | `[Temporário]` | idem, mais confirmar se é liga ou núcleo |
+| E2 | NITE | **núcleo** (decidido pelo Lucas; não é liga nem projeto) | `NITE` | **Lucas** | `[Temporário]` | idem |
 
 - Texto dos campos vazios: `[Temporário] descrição a definir`, `[Temporário] contato a definir`; logo = ícone padrão do app, nunca imagem inventada.
 - Como o Lucas é o responsável inicial e também o aprovador, a entrada é **carga inicial feita pelo admin**, registrada no log com motivo; sem comprovação nem coordenador por enquanto. Quando as ligas reais assumirem, o Lucas convida os responsáveis (convite só vale com o aceite deles) e a marca `[Temporário]` sai campo a campo.
@@ -59,7 +59,7 @@ O Lucas confirmou o nome "Carrer Day by Lacite" e pediu os dois eventos como **e
 
 ## 5. O que ainda falta do Lucas
 
-1. LACITE e NITE: nome por extenso, descrição, logo, contato e responsáveis reais; e se **NITE é liga ou núcleo** da instituição.
+1. LACITE e NITE: nome por extenso, descrição, logo, contato e responsáveis reais; (NITE já definida como **núcleo**).
 2. Aprovar (ou trocar) os valores de exemplo da seção 3.
 3. Decidir se os eventos de exemplo ficam na LACITE ou numa entidade `[Fictício]`.
 4. Primeiros alunos do Mercado (M1).

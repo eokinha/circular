@@ -85,7 +85,7 @@ export default function SecaoSuporte({ chamados, chamadoAberto, contaRestrita }:
             Fale com a equipe
           </h2>
           <p className="text-sm text-tinta-suave mt-1 max-w-xl">
-            Abra um chamado e converse com a equipe do Circular por aqui. Você recebe o protocolo e os avisos de resposta
+            Abra um chamado e converse com a equipe do Mundinho por aqui. Você recebe o protocolo e os avisos de resposta
             no e-mail da faculdade.
           </p>
         </div>

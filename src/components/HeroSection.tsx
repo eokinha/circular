@@ -42,7 +42,7 @@ const SLIDES = [
   },
   {
     titulo: "Transforme seu talento em renda",
-    texto: "Faz doce, arte, aula particular ou conserto de notebook? Seu perfil no Circular já é sua loja: anuncie produtos e serviços para quem estuda com você.",
+    texto: "Faz doce, arte, aula particular ou conserto de notebook? Seu perfil no Mundinho já é sua loja: anuncie produtos e serviços para quem estuda com você.",
     cta: { href: "/anunciar", texto: "Anunciar meu negócio" },
     imagem: "/hero/empreenda.webp",
   },

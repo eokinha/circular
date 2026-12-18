@@ -30,7 +30,7 @@ export default function ModalLoginPrompt({ isOpen, onClose }: ModalLoginPromptPr
 
           <h2 className="text-xl font-bold text-petroleo mb-2">Acesso restrito</h2>
           <p className="text-tinta-suave mb-6 text-sm">
-            Para ver detalhes dos produtos e entrar em contato com os vendedores, você precisa estar logado na Circular.
+            Para ver detalhes dos produtos e entrar em contato com os vendedores, você precisa estar logado no Mundinho.
           </p>
 
           <div className="space-y-3">

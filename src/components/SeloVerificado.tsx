@@ -90,7 +90,7 @@ export default function SeloVerificado({ tamanho = "sm" }: Props) {
             Aluno verificado
           </p>
           <p className="mt-1 text-xs text-tinta leading-relaxed">
-            A matrícula deste aluno foi confirmada pelo e-mail da faculdade ou pela equipe do Circular. Só alunos
+            A matrícula deste aluno foi confirmada pelo e-mail da faculdade ou pela equipe do Mundinho. Só alunos
             verificados podem anunciar.
           </p>
           <Link href="/ajuda#verificado" className="mt-2 inline-block text-xs font-semibold text-petroleo hover:underline">

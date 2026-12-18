@@ -42,8 +42,8 @@ export default function AjudaPage({ instituicoes }: Props) {
   return (
     <>
       <Head>
-        <title>Ajuda • Circular</title>
-        <meta name="description" content="Dúvidas sobre cadastro, e-mail da faculdade, senha, compras e anúncios no Circular." />
+        <title>Ajuda • Mundinho Universitário</title>
+        <meta name="description" content="Dúvidas sobre cadastro, e-mail da faculdade, senha, compras e anúncios no Mundinho." />
       </Head>
 
       <div className="max-w-3xl mx-auto px-4 py-12">
@@ -116,7 +116,7 @@ export default function AjudaPage({ instituicoes }: Props) {
               Painel → Suporte
             </Link>
             . Se não consegue entrar, escreva para{" "}
-            <a href={linkMailtoSuporte("Ajuda com o Circular")} className="text-petroleo font-semibold hover:underline">
+            <a href={linkMailtoSuporte("Ajuda com o Mundinho")} className="text-petroleo font-semibold hover:underline">
               {EMAIL_SUPORTE}
             </a>
             .

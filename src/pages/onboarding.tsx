@@ -81,7 +81,7 @@ export default function OnboardingPage({ usuarioId, email, campusNome, matricula
           <div className="w-16 h-16 bg-perigo-50 text-perigo rounded-pill flex items-center justify-center mx-auto mb-6">
             <TriangleAlert size={32} strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold text-petroleo mb-2">Sua faculdade ainda não está no Circular</h1>
+          <h1 className="text-2xl font-bold text-petroleo mb-2">Sua faculdade ainda não está no Mundinho</h1>
           <p className="text-sm text-tinta-suave mb-6">
             O e-mail <strong className="text-tinta">{email}</strong> não pertence a uma faculdade participante.
             Cada aluno entra no campus do próprio e-mail institucional.
@@ -104,7 +104,7 @@ export default function OnboardingPage({ usuarioId, email, campusNome, matricula
           <GraduationCap size={32} strokeWidth={1.75} aria-hidden="true" />
         </div>
 
-        <h1 className="text-2xl font-bold text-petroleo mb-1">Boas-vindas à Circular</h1>
+        <h1 className="text-2xl font-bold text-petroleo mb-1">Boas-vindas ao Mundinho</h1>
         <p className="text-sm text-tinta-suave mb-6">
           Pelo seu e-mail, você faz parte do campus <strong className="text-petroleo">{campusNome}</strong>.
           Você vai ver e negociar com os colegas de lá.
@@ -138,7 +138,7 @@ export default function OnboardingPage({ usuarioId, email, campusNome, matricula
             disabled={loading}
             className="w-full bg-acao text-white font-semibold py-3 rounded-controle hover:bg-acao-hover transition disabled:opacity-50 text-sm mt-2 min-h-[44px]"
           >
-            {loading ? "Salvando..." : "Começar a usar a Circular"}
+            {loading ? "Salvando..." : "Começar a usar o Mundinho"}
           </button>
         </form>
       </div>

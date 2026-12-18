@@ -37,8 +37,8 @@ test("motivosEmTexto: traduz categorias e junta com vírgula e 'e'", () => {
   assert.equal(motivosEmTexto(["harassment", "hate_speech", "scam"]).split(" e ").length > 1, true);
   assert.match(motivosEmTexto(["harassment", "hate_speech"]), /^ofensa ou assédio e discurso de ódio$/);
   assert.equal(motivosEmTexto(["hate", "hate_speech"]), "discurso de ódio");
-  assert.equal(motivosEmTexto([]), "conteúdo contra as regras do Circular");
-  assert.equal(motivosEmTexto(["desconhecida"]), "conteúdo contra as regras do Circular");
+  assert.equal(motivosEmTexto([]), "conteúdo contra as regras do Mundinho");
+  assert.equal(motivosEmTexto(["desconhecida"]), "conteúdo contra as regras do Mundinho");
 });
 
 test("mensagemModeracao: aprovação e recusa explicam o motivo", () => {

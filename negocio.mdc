@@ -1,10 +1,10 @@
 ---
-description: Regras de negócio do Circular (marketplace universitário)
+description: Regras de negócio do Mundinho (marketplace universitário)
 globs: ["src/**/*.ts", "src/**/*.tsx", "db/**/*.sql"]
 alwaysApply: true
 ---
 
-# Regras de negócio — Circular
+# Regras de negócio — Mundinho
 
 Resumo para agentes. A fonte completa (schema, RPCs, segurança, migrações) é o `CLAUDE.md`; se os dois
 divergirem, vale o `CLAUDE.md` e este arquivo deve ser corrigido.

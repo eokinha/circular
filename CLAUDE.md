@@ -1,7 +1,7 @@
-# Circular
+# Mundinho Universitário (M.U)
 
-**Circular** — marketplace universitário onde alunos compram e trocam itens com colegas do próprio campus.
-(Nome anterior: Mercadinho Universitário.)
+**Mundinho Universitário (M.U)** — plataforma universitária por campus: o Mercado (compra e troca entre alunos) segue ativo e a Fase 1 adiciona **entidades** (ligas, projetos e núcleos) que publicam eventos, seletivos e vagas. Spec em `docs/mundinho/fase0-spec.md`.
+(Nomes anteriores: Mercadinho Universitário, Circular. O nome curto na tela é "Mundinho".)
 
 ## Stack
 
@@ -282,6 +282,23 @@ A `31` cria o canal de suporte (ver "Suporte"; a `33` estende a retenção a cha
 - Contas de tester: `*@example.com`, WhatsApp fictício (DDD 71). A senha é aleatória e não fica no repositório;
   para usar, definir uma nova direto em `auth.users`. Domínio `example.com` não cadastra conta nova.
 
+### Mundinho: entidades e publicações (migrações 36 e 37, aplicadas em produção em 2026-12-18)
+- Tabelas novas (todas com RLS; só leitura por `authenticated`, **nenhuma escrita direta**: escrita só por RPC, que chega nas telas da Fase 1):
+  `papeis_sistema`, `entidades` (tipo `liga|projeto|nucleo`; status `pendente|ativa|pausada|reprovada`; `ficticio` e `dados_temporarios`),
+  `entidade_membros`, `entidade_solicitacoes` (dado pessoal do coordenador e comprovação, com `reter_ate`), `entidade_decisoes`
+  (log só de inserção, motivo obrigatório), `publicacoes` (evento, aviso, seletivo, vaga; sempre de uma entidade), `eventos`, `seletivos`,
+  `vagas_projeto`, `interesses_publicacao`.
+- Leitura do aluno: só entidades **ativas** do próprio campus e publicações **publicadas** delas. Colunas internas
+  (`motivo_moderacao`, `criado_por`, `aprovado_por`, `autor_id`) não têm GRANT. Novo campo lido pelo cliente exige GRANT de coluna (migração 18).
+- Seletivo só em liga, vaga só em projeto, núcleo só publica evento (trigger `publicacoes_regras`). Item fictício não recebe "vou"/"quero participar".
+- Helpers: `sou_aprovador(campus)`, `sou_responsavel_da_entidade(uuid)`, `entidade_ativa(uuid)`, `publicacao_visivel(uuid)`.
+- Bucket **privado** `comprovacoes-entidades` (5 MB; pdf/jpeg/png) sem nenhuma política em `storage.objects`: só o servidor com a chave de serviço
+  (URL assinada) acessa. Ainda não há `SUPABASE_SERVICE_ROLE_KEY` na Vercel: necessária antes do envio de comprovação (Fase 1).
+- Carga inicial: `docs/mundinho/seed-inicial.sql` (LACITE liga e NITE núcleo, `[Temporário]`; 2 projetos e 2 eventos `[Fictício]`).
+  Remover só os fictícios: `docs/mundinho/remover-ficticios.sql`. Desfazer as migrações: `docs/mundinho/rollback-fase1.sql`
+  (o bucket é apagado à mão no painel; o Supabase bloqueia apagar bucket por SQL).
+- Nomes reservados de exibição/username continuam a lista antiga (inclui `circular`); incluir `mundinho` exige migração nova + `TERMOS_RESERVADOS_NOME`.
+
 ---
 
 ## Regras de negócio
@@ -306,7 +323,7 @@ A `31` cria o canal de suporte (ver "Suporte"; a `33` estende a retenção a cha
 - Cadastro só com domínio de faculdade participante; para abrir uma faculdade nova, cadastrar a instituição com os `dominios`
 - Piloto (migração 32): só **Unijorge** e **Zarns** (`aluno.faculdadezarns.com.br`) têm `dominios`; as outras 11 ficam com `{}`
   (fechadas para cadastro novo; os domínios antigos estão no cabeçalho da migração para reabrir)
-- Home, listagem e busca mostram só o campus do aluno; a Navbar exibe o campus fixo como "Circular | logo da faculdade"
+- Home, listagem e busca mostram só o campus do aluno; a Navbar exibe o campus fixo como "Mundinho | logo da faculdade"
   (`logoDaFaculdade` em `src/lib/faculdades.ts`; sem logo cadastrado, mostra o nome curto). Busca no centro, Anunciar e conta à direita
 - Perfil de outro campus (link compartilhado) abre só leitura: sem WhatsApp nem favoritar; denunciar continua liberado
 - QR code da loja: qualquer aluno que abre um perfil público compartilha a loja (PNG, copiar link, compartilhar);
@@ -388,7 +405,7 @@ A `31` cria o canal de suporte (ver "Suporte"; a `33` estende a retenção a cha
 
 ### Compra
 - Plataforma apenas conecta comprador e vendedor
-- Dois canais, só para logados do mesmo campus: **chat do Circular** (sempre; "Tenho interesse" no anúncio, via `BotaoConversar`)
+- Dois canais, só para logados do mesmo campus: **chat do Mundinho** (sempre; "Tenho interesse" no anúncio, via `BotaoConversar`)
   e **WhatsApp** (`https://wa.me/{telefone}`, via `BotaoContato`, só se o vendedor cadastrou o número).
   Abrir conversa ou clicar no WhatsApp vira registro em `interesses` (métrica do MVP e requisito da avaliação)
 - `lojas.contato` armazena apenas dígitos do telefone (DDI + DDD + número);
@@ -470,7 +487,7 @@ A `31` cria o canal de suporte (ver "Suporte"; a `33` estende a retenção a cha
 
 ### Títulos das páginas
 - Rota nova ganha título em `src/lib/titulos.ts`; título dinâmico vai no `<Head>` da página
-- `<title>` sempre com um texto só: `{`${nome} • Circular`}` (misturar `{nome} • Circular` vira vários filhos e o navegador mostra a URL)
+- `<title>` sempre com um texto só: `{`${nome} • Mundinho Universitário`}` (misturar `{nome} • Mundinho Universitário` vira vários filhos e o navegador mostra a URL)
 
 ### Componentes
 - Props sempre tipadas com `interface Props`
@@ -528,12 +545,12 @@ Lucas é o dono do produto e decide escopo, visão e tudo que for irreversível.
 
 ---
 
-## Design system — Circular
+## Design system — Mundinho
 
 Antes de criar ou alterar qualquer UI, leia `DESIGN_SYSTEM.md`. Use apenas os tokens do `@theme`
 em `src/styles/globals.css`; não use hex soltos nem as cores padrão do Tailwind.
 
-- Marca: **Circular** · slogan "Deixa Circular." · logo via `src/components/Logo.tsx`
+- Marca: **Mundinho Universitário (M.U)** (curto: Mundinho) · slogan "Deixa circular." · logo via `src/components/Logo.tsx`
 - Ícones: `lucide-react` (stroke 1.75, 16–20px); **sem emojis na interface**
 - Uma ação principal por tela em `bg-acao`; demais botões no padrão secundário
 - Selo de verificado: `src/components/SeloVerificado.tsx` (só o escudo; tocar explica o que é; é botão, não pode ficar dentro de link)

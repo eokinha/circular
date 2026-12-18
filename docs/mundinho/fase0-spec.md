@@ -1,4 +1,6 @@
-# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 4, 2026-12-18)
+# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 5, 2026-12-18)
+
+**O que mudou na revisão 5:** NITE é **núcleo**, não liga: `entidades.tipo` aceita `'liga' | 'projeto' | 'nucleo'`; núcleo publica só **eventos** por enquanto (sem seletivo e sem vaga). As migrações reais são a **36** (`36_entidades_base`) e a **37** (`37_publicacoes_eventos`), já aplicadas em produção em 2026-12-18 (onde este documento diz "37/38", leia 36/37). Carga inicial feita (`seed-inicial.sql`); marca e host trocados no código.
 
 Status: **proposta para aprovação**. Nenhum código de funcionalidade, migração ou ação em produção foi feito.
 Base: `main` em 885b025 (Circular). Decisões do Lucas de 2026-12-18 (resumo no fim).
@@ -58,7 +60,7 @@ usuarios (já existe)  sem coluna nova (acesso = e-mail do campus)
 papeis_sistema        usuario_id, papel ('aprovador'|'moderador_campus'), instituicoes_id NULL = todos,
                       concedido_por, concedido_em, revogado_em
 
-entidades             id, instituicoes_id, tipo ('liga'|'projeto'), nome, slug, descricao, curso_ou_area,
+entidades             id, instituicoes_id, tipo ('liga'|'projeto'|'nucleo'), nome, slug, descricao, curso_ou_area,
                       avatar_url, capa_url, contato_publico (instagram/site), status
                       ('pendente'|'ativa'|'pausada'|'reprovada'), motivo_moderacao,
                       aprovado_por, aprovado_em, criado_por, criado_em

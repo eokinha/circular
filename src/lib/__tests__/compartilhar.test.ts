@@ -11,8 +11,8 @@ import {
 
 test("urlCompartilhamentoLoja monta o link do QR com código e utm", () => {
   assert.equal(
-    urlCompartilhamentoLoja("https://circular.eokinha.com.br/", "ana-costa", "5a6461f0ac39"),
-    "https://circular.eokinha.com.br/perfil/ana-costa?c=5a6461f0ac39&utm_source=qr&utm_medium=qrcode"
+    urlCompartilhamentoLoja("https://mundinho.eokinha.com.br/", "ana-costa", "5a6461f0ac39"),
+    "https://mundinho.eokinha.com.br/perfil/ana-costa?c=5a6461f0ac39&utm_source=qr&utm_medium=qrcode"
   );
 });
 
@@ -32,8 +32,8 @@ test("caminhoAnuncio usa id e nome; sem nome aproveitável fica só o id", () =>
 
 test("urlCompartilhamentoAnuncio monta o link do anúncio com código", () => {
   assert.equal(
-    urlCompartilhamentoAnuncio("https://circular.eokinha.com.br", 89, "Calculadora HP 50g", "5a6461f0ac39"),
-    "https://circular.eokinha.com.br/anuncio/89-calculadora-hp-50g?c=5a6461f0ac39&utm_source=qr&utm_medium=qrcode"
+    urlCompartilhamentoAnuncio("https://mundinho.eokinha.com.br", 89, "Calculadora HP 50g", "5a6461f0ac39"),
+    "https://mundinho.eokinha.com.br/anuncio/89-calculadora-hp-50g?c=5a6461f0ac39&utm_source=qr&utm_medium=qrcode"
   );
 });
 

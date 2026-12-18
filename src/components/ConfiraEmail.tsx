@@ -81,7 +81,7 @@ export default function ConfiraEmail({ email, motivo, onReenviar, onCorrigirEmai
           <li>Pode levar alguns minutos para chegar.</li>
           <li>Veja {pastas.join(" e ")}.</li>
           <li>
-            Pesquise por <strong className="text-tinta">Circular</strong> ou{" "}
+            Pesquise por <strong className="text-tinta">Mundinho</strong> ou{" "}
             <span className="break-all">{REMETENTE_CIRCULAR}</span>.
           </li>
         </ul>

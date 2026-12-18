@@ -99,7 +99,7 @@ export default function SecaoPerfil({
       return;
     }
     if (!campusNovoEmail) {
-      setMensagemEmail({ tipo: "erro", texto: "Esse e-mail não é de uma faculdade participante do Circular." });
+      setMensagemEmail({ tipo: "erro", texto: "Esse e-mail não é de uma faculdade participante do Mundinho." });
       return;
     }
     const mudaCampus = campusNovoEmail.id !== usuario?.instituicoes_id;
@@ -131,7 +131,7 @@ export default function SecaoPerfil({
         texto: msg.includes("already")
           ? "Esse e-mail já está em uso por outra conta."
           : msg.includes("database error")
-            ? "Esse e-mail não é de uma faculdade participante do Circular."
+            ? "Esse e-mail não é de uma faculdade participante do Mundinho."
             : "Não foi possível pedir a troca agora. Tente de novo em alguns minutos.",
       });
     } finally {
@@ -450,7 +450,7 @@ export default function SecaoPerfil({
           </div>
         </div>
 
-        {/* Nome pessoal: identidade da conta (a equipe do Circular sempre vê) */}
+        {/* Nome pessoal: identidade da conta (a equipe do Mundinho sempre vê) */}
         {usuario && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -556,7 +556,7 @@ export default function SecaoPerfil({
           />
           <p id="perfil-nome-exibicao-ajuda" className="text-xs text-tinta-suave mt-1.5">
             Para quem vende com uma marca. Se preenchido, aparece no lugar do seu nome nos anúncios e no perfil;
-            seu nome continua visível só para a equipe do Circular. Quem falar com você pelo WhatsApp vê o seu
+            seu nome continua visível só para a equipe do Mundinho. Quem falar com você pelo WhatsApp vê o seu
             perfil de lá; pelo chat, só o nome público. Os outros alunos vão ver: <strong className="text-tinta">{nomePublico}</strong>
           </p>
         </div>
@@ -576,7 +576,7 @@ export default function SecaoPerfil({
           />
           <p className="text-xs text-tinta-sutil mt-1">
             Com o número, os colegas podem chamar você no WhatsApp. Em branco, ele não aparece para ninguém e
-            o contato fica só pelo chat do Circular, sem expor seu telefone.
+            o contato fica só pelo chat do Mundinho, sem expor seu telefone.
           </p>
         </div>
 

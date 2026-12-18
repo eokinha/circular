@@ -51,7 +51,7 @@ export function decisaoVettly(resposta: unknown): ResultadoVettly {
 // "ofensa ou assédio e discurso de ódio"; sem categoria conhecida, um motivo genérico
 export function motivosEmTexto(motivos: string[]): string {
   const textos = motivos.map((m) => MOTIVOS[m]).filter((t, i, lista): t is string => Boolean(t) && lista.indexOf(t) === i);
-  if (textos.length === 0) return "conteúdo contra as regras do Circular";
+  if (textos.length === 0) return "conteúdo contra as regras do Mundinho";
   if (textos.length === 1) return textos[0];
   return `${textos.slice(0, -1).join(", ")} e ${textos[textos.length - 1]}`;
 }

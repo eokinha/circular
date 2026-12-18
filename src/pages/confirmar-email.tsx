@@ -69,7 +69,7 @@ export default function ConfirmarEmailPage() {
             <p className="text-sm text-tinta-suave text-center mb-6">
               {trocaEmail
                 ? "Confirme o novo e-mail. Seu campus passa a ser o da faculdade desse e-mail."
-                : "Falta só um clique para ativar sua conta no Circular."}
+                : "Falta só um clique para ativar sua conta no Mundinho."}
             </p>
 
             <button

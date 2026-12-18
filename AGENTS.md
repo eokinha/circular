@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Circular — guia para agentes
+# Mundinho — guia para agentes
 
 Marketplace universitário (Next.js Page Router, TypeScript, Tailwind, Supabase). Antes de mudar código, leia:
 
@@ -46,5 +46,5 @@ cp -r .agents/skills/* .claude/skills/  # o Claude Code lê de .claude/skills/
 - Mudança de schema: arquivo novo numerado em `db/migrations/`; testar numa transação desfeita
   (simulando o aluno com `set_config('request.jwt.claims', …)`) antes de aplicar; depois rodar os advisors do Supabase
 - Coluna nova que o cliente lê ou grava precisa de `GRANT` de coluna na migração (grants mínimos, migração 18)
-- Push na `main` publica na Vercel (produção: circular.eokinha.com.br); só subir com o ok do responsável
+- Push na `main` publica na Vercel (produção: mundinho.eokinha.com.br); só subir com o ok do responsável
 - Nunca commitar segredos (`.env*`, chaves da Vettly, `MODERACAO_SEGREDO`, senhas de teste)

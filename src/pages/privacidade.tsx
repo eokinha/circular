@@ -5,7 +5,7 @@ export default function PrivacidadePage() {
   return (
     <>
       <Head>
-        <title>Política de Privacidade • Circular</title>
+        <title>Política de Privacidade • Mundinho Universitário</title>
       </Head>
 
       <article className="max-w-3xl mx-auto px-4 py-10 text-tinta">
@@ -56,7 +56,7 @@ export default function PrivacidadePage() {
               catálogo, assim como as perguntas e avaliações que você publicar (com seu nome público). Seu WhatsApp, se cadastrado, só é mostrado para alunos com conta, quando eles pedem para falar com você.
               As mensagens do chat só são vistas por você e pela outra pessoa da conversa. A equipe só lê uma conversa
               quando uma das pessoas denuncia uma mensagem, e cada leitura fica registrada. Os chamados de suporte só são
-              vistos por você e pela equipe do Circular.
+              vistos por você e pela equipe do Mundinho.
               E-mail, matrícula, CPF e telefone de cadastro nunca ficam públicos.
             </p>
           </section>
@@ -105,7 +105,7 @@ export default function PrivacidadePage() {
             <p>
               Dúvidas e pedidos sobre seus dados: abra um chamado em Painel → Suporte (assunto &ldquo;Meus dados&rdquo;) ou
               escreva para{" "}
-              <a href={linkMailtoSuporte("Meus dados no Circular")} className="text-petroleo font-semibold hover:underline">
+              <a href={linkMailtoSuporte("Meus dados no Mundinho")} className="text-petroleo font-semibold hover:underline">
                 {EMAIL_SUPORTE}
               </a>
               .

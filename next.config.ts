@@ -15,7 +15,7 @@ const googleAnalytics = "https://*.google-analytics.com https://*.analytics.goog
 
 // Google AdSense (ads.txt em public/): liberado SÓ no host de produção abaixo; previews da Vercel,
 // localhost e outros domínios seguem sem anúncios na CSP
-const HOST_ANUNCIOS = "circular.eokinha.com.br";
+const HOST_ANUNCIOS = "mundinho.eokinha.com.br";
 const adsense = {
   script:
     "https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com " +
