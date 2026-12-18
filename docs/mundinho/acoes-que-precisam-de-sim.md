@@ -10,8 +10,8 @@ Branch de trabalho: `feat/mundinho-fase0` (só local; não foi enviada ao GitHub
 | A1 | Trocar "Circular" por "Mundinho Universitário (M.U)" nos textos da tela | código (branch + PR) | só texto; ~185 linhas em 75 arquivos | revert do PR |
 | A2 | Novo domínio: **`mundinho.eokinha.com.br`** (definido pelo Lucas em 2026-12-18) | decisão | feito; destrava A4–A7 | — |
 | A3 | Renomear o repositório `eokinha/circular` no GitHub | GitHub | o GitHub redireciona o nome antigo; remotes locais e integrações (Vercel) precisam ser conferidos | renomear de volta |
-| A4 | Renomear o projeto na Vercel e adicionar o domínio novo | Vercel | produção continua no domínio antigo até o novo estar verificado | remover o domínio novo |
-| A5 | Registro `mundinho` na zona `eokinha.com.br` (**feito pelo Lucas na Cloudflare**, com o valor que a Vercel indicar; sugestão: sem proxy até o certificado sair) | DNS | erro derruba só o domínio novo, porque o `circular` fica ativo | apagar o registro |
+| A4 | Adicionar o domínio `mundinho.eokinha.com.br` ao projeto `circular` na Vercel | **FEITO em 2026-12-18 (autorizado pelo Lucas)**: domínio verificado, sem conflito, nenhum domínio removido. Renomear o projeto continua pendente com "sim" | remover o domínio novo |
+| A5 | Registro `mundinho` na Cloudflare | **FEITO pelo Lucas.** Atenção: o registro `circular` foi **renomeado** (mesmo ID) em vez de criado; `circular.eokinha.com.br` **não resolve mais**. Falta novo CNAME `circular` para o mesmo destino da Vercel (ou redirect), com "sim" | recriar o CNAME `circular` |
 | A6 | Trocar o host fixo `circular.eokinha.com.br` em `next.config.ts` e `_app.tsx` (AdSense só no domínio de produção) e `ads.txt` | código | AdSense precisa do domínio novo aprovado | revert |
 | A7 | Remetente de e-mail (`Circular <nao-responda@eokinha.com.br>`), `suporte@` e templates de e-mail do Supabase Auth (`db/emails/*.html`) | Resend + Supabase Auth (painel) | domínio novo exige verificar SPF/DKIM no Resend; e-mails de confirmação com a marca antiga até lá | restaurar templates |
 | A8 | Coolify | — | conferido por leitura em 2026-12-18: o Coolify tem 0 aplicações e nada com "circular"/"eokinha"; o site roda na **Vercel**. Só entra se o Lucas decidir migrar de hospedagem | — |
@@ -51,12 +51,13 @@ GROUP BY l.id, l.nome, l.status ORDER BY l.id;
 4. **Decisão do Lucas (2026-12-18): C1**, deixar vencer. Nenhum `UPDATE`/`DELETE` será feito.
 5. Conteúdo novo (ligas LACITE e NITE, projetos fictícios rotulados, eventos "Lacite Opening" e "Carrer Day by Lacite" com data/local/vagas pendentes, anúncios reais): ver `conteudo-inicial-proposto.md`. Nada é publicado antes do "sim" do Lucas por item; eu não crio conteúdo inventado em produção. Eventos agora só nascem de entidades aprovadas.
 
-## C2. Inserir conteúdo inicial em produção (cada linha é um "sim")
+## C2. Inserir conteúdo inicial em produção (cada linha é um "sim"; nada inserido)
 
 | # | Ação | Observação |
 |---|---|---|
-| C-i1 | Inserir os **projetos fictícios** (`ficticio = true`, selo em toda tela) | o Lucas aprova nomes e quantidade; remoção em um comando |
-| C-i2 | Inserir os dois eventos da LACITE como **rascunho**, com data/local/vagas pendentes | só depois de a LACITE estar aprovada |
+| C-i0 | Inserir **LACITE e NITE** como entidades `[Temporário]` (carga do admin, Lucas responsável) | sem comprovação; log com motivo "carga inicial" |
+| C-i1 | Inserir os **projetos fictícios A e B** (`ficticio = true`, selo em toda tela) | o Lucas aprova nomes e quantidade; remoção em um comando |
+| C-i2 | Inserir os dois eventos **`[Fictício]`** da LACITE com os valores de exemplo | o Lucas aprova os valores ou os troca |
 | C-i3 | Aprovar LACITE e NITE (feito pelo Lucas no app, com motivo) | ação dele, não minha |
 | C-i4 | Publicar cada evento quando houver data | por evento |
 

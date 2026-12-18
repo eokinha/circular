@@ -1,9 +1,11 @@
-# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 3, 2026-12-18)
+# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 4, 2026-12-18)
 
 Status: **proposta para aprovação**. Nenhum código de funcionalidade, migração ou ação em produção foi feito.
 Base: `main` em 885b025 (Circular). Decisões do Lucas de 2026-12-18 (resumo no fim).
 Convenção: o modelo segue o padrão atual do repo (nomes em português, RLS por campus, escrita só por RPC,
 `GRANT` de coluna mínimo como na migração 18, migração nova numerada em `db/migrations/`).
+
+**O que mudou na revisão 4:** seletivo só de liga e vaga só de projeto, **confirmado**; o Lucas é o responsável inicial de LACITE e NITE; dados que faltam de entidade real ficam com a marca **[Temporário]** em toda tela; os eventos "Lacite Opening" e "Carrer Day by Lacite" e os projetos A e B entram como **exemplos [Fictício]**; domínio `mundinho.eokinha.com.br` adicionado ao projeto na Vercel (ver item 7, com um **alerta sobre o domínio antigo**).
 
 **O que mudou na revisão 3:** projetos publicam eventos como as ligas (seletivo continua só de liga e vaga só de projeto); qualquer aluno verificado pede a criação de uma entidade, informa o contato do coordenador e anexa a comprovação, guardados em **área privada** com prazo de retenção; quem pede vira **responsável** e pode adicionar membros e outros responsáveis (todos aceitam o convite); **sem limites** de eventos ou criações por dia (removidos 10/5); aprovação e reprovação **sempre com motivo registrado**; aprovador inicial é o Lucas (`is_admin`); entidades **fictícias** passam a ter marca obrigatória em toda tela; evento pode existir como rascunho com data/local pendentes.
 
@@ -62,16 +64,17 @@ entidades             id, instituicoes_id, tipo ('liga'|'projeto'), nome, slug, 
                       aprovado_por, aprovado_em, criado_por, criado_em
                       -- campos só de liga: area_academica ; só de projeto: categoria_projeto, orientador
                       -- (colunas anuláveis + CHECK por tipo; sem jsonb)
-                      ficticio (bool, padrão false)  -- exemplo/teste: ver "Entidades fictícias"
+                      ficticio (bool, padrão false)  -- exemplo/teste: ver "Conteúdo marcado"
+                      dados_temporarios (bool, padrão false)  -- dados reais ainda não informados: ver "Conteúdo marcado"
 entidade_membros      entidade_id, usuario_id, papel ('responsavel'|'membro'), status ('convidado'|'ativo'|'recusado'),
                       exibir_no_perfil (bool, padrão false; só vira true com o aceite), convidado_por, criado_em
 entidade_solicitacoes entidade_id, solicitante_id, coordenador_nome, coordenador_contato,
                       comprovacao_path (arquivo no bucket PRIVADO), comprovacao_tipo, enviado_em,
                       reter_ate, apagado_em   -- dados pessoais: ver item 6
 entidade_decisoes     entidade_id, decisao ('aprovada'|'reprovada'|'pausada'|'reativada'), motivo TEXT NOT NULL,
-                      decidido_por, decidido_em   -- só inserção (log), ninguém edita nem apaga
+                      decidido_por, decidido_em, autoaprovada (bool)   -- só inserção (log), ninguém edita nem apaga
 
-publicacoes (base)    id, instituicoes_id, entidade_id NOT NULL, autor_id (responsável que publicou),
+publicacoes (base)    id, instituicoes_id, entidade_id NOT NULL, autor_id (responsável que publicou), ficticio (bool, padrão false),
                       tipo ('evento'|'aviso'|'seletivo'|'vaga'), titulo, descricao,
                       imagem_url, status ('rascunho'|'publicada'|'encerrada'|'removida'),
                       publicada_em, expira_em, criado_em
@@ -123,12 +126,21 @@ Armazenamento privado (nada disso é exibido publicamente em nenhuma tela):
 | Pedido abandonado (sem decisão) | 90 dias depois do envio |
 Um job de limpeza apaga o arquivo do bucket, limpa `coordenador_nome` e `coordenador_contato`, e preenche `apagado_em`. `entidade_decisoes` (motivo e decisão) **fica** sem dado pessoal do coordenador.
 
-### Entidades fictícias (exemplos)
-Para mostrar como o app fica sem inventar organização real, `entidades.ficticio = true` marca um **exemplo**:
-- selo **"FICTÍCIO"** visível em **toda tela** que mostre a entidade (diretório, perfil, evento, vaga, busca, compartilhamento) e o nome sempre começa com `[Fictício]` no dado;
-- fora de busca de e-mail, de notificações e de qualquer contagem pública; "vou"/"quero participar" ficam desligados nelas;
-- todo o conteúdo de uma entidade fictícia herda a marca; um único comando (com "sim") remove todas de uma vez;
-- criar entidade fictícia só por RPC de admin; aluno comum nunca marca `ficticio`.
+### Conteúdo marcado: fictício e temporário
+Para mostrar como o app fica sem passar exemplo por coisa real, existem duas marcas, **sempre visíveis**:
+
+| Marca | Onde fica | Significa | Como aparece |
+|---|---|---|---|
+| **[Fictício]** | `entidades.ficticio` e `publicacoes.ficticio` | o item é um exemplo inventado (projeto, evento, vaga) | selo "FICTÍCIO" e prefixo `[Fictício]` no título, em **toda tela** (diretório, perfil, evento, vaga, busca, compartilhamento) |
+| **[Temporário]** | `entidades.dados_temporarios` | a entidade é real, mas faltam dados (descrição, contato, logo, responsável) e o que aparece é placeholder | selo "TEMPORÁRIO" no perfil; cada campo vazio mostra `[Temporário] ... a definir`; sem logo falso (usa ícone padrão) |
+
+Regras comuns:
+- Item fictício fica **fora** de notificações, de e-mails e de qualquer contagem pública; "vou" e "quero participar" ficam **desligados**; a marca é herdada por tudo que pertence ao item fictício.
+- Um comando de admin (com "sim") remove **todos** os itens `ficticio = true` de uma vez.
+- Só admin cria item fictício ou temporário (RPC de admin); aluno comum nunca marca essas colunas.
+- Contato, logo e responsável **não são inventados**: se não foi informado nem achado em fonte pública verificável, o campo fica vazio com a marca.
+- Entidade real **semeada pelo admin** (sem pedido do aluno) entra `ativa`, sem comprovação nem contato de coordenador, com registro em `entidade_decisoes` e motivo "carga inicial feita pelo admin". Quando o Lucas aprova um pedido **feito por ele mesmo**, o log marca `autoaprovada = true` para ficar auditável.
+- Risco registrado: evento fictício dentro de uma liga real (LACITE) pode confundir. Mitigação: selo em toda tela, `[Fictício]` no título, sem "vou", e remoção em um comando; alternativa mais segura, se o Lucas preferir, é colocar os eventos de exemplo numa entidade `[Fictício]`.
 
 ### Ligas e projetos na mesma tabela `entidades` (confirmado)
 Sim: uma tabela, campo `tipo`, **telas e fluxos separados** (diretório, perfil e painel de liga diferentes dos de projeto).
@@ -193,7 +205,13 @@ Motivo técnico contra: **nenhum que bloqueie**. Pontos de atenção: (1) as col
 Conclusão: **o site roda na Vercel; o Coolify não hospeda este site.** O Coolify do Lucas pode servir a outros projetos, mas não aparece
 nada deste lado. Se o Lucas esperava o Mundinho no Coolify, é uma decisão nova de mudar de hospedagem (não está no plano).
 
-### O que precisa mudar para o novo domínio (nada executado)
+### Domínio novo: situação em 2026-12-18 (autorizado pelo Lucas)
+- **Vercel:** `mundinho.eokinha.com.br` **adicionado** ao projeto `circular` e já `verified: true`; configuração sem conflito (`misconfigured: false`). Nenhum domínio foi removido.
+- **Cloudflare (feito pelo Lucas, só lido por mim):** existe 1 `CNAME` `mundinho` → `34dd37eea180ece7.vercel-dns-017.com`, com proxy. Nada alterado por mim.
+- **Verificação:** o nome resolve, `https://mundinho.eokinha.com.br/` e `/login` respondem **HTTP 200** servidos pela Vercel, com certificado válido na borda (emitido por Google Trust Services, vale até 2027-01-31). O texto ainda diz "Circular" porque a troca de marca é código (Fase 1).
+- **ALERTA:** o registro que já existia para `circular` (mesmo ID) aparece agora com o nome `mundinho`, alterado em 2026-12-18 às 17:33 UTC. **`circular.eokinha.com.br` não resolve mais** (erro de DNS). Na Vercel o domínio antigo continua no projeto, mas sem DNS o endereço antigo está fora do ar. Para restaurar, falta **um novo CNAME `circular`** para o mesmo destino da Vercel (ação na Cloudflare, do Lucas, ou minha só com "sim"). Se a ideia era trocar de vez, o certo é um redirecionamento do antigo para o novo depois, não deixar o antigo sem resposta.
+
+### O que precisa mudar para o novo domínio (nada executado além do que está acima)
 1. **Vercel:** adicionar `mundinho.eokinha.com.br` ao projeto (mantendo `circular.eokinha.com.br` ativo no começo). A Vercel mostra o valor exato do DNS na hora; hoje o domínio atual usa um `CNAME` próprio do projeto.
 2. **Cloudflare (Lucas):** criar o registro `mundinho` com o valor que a Vercel indicar. Sugestão: deixar **sem proxy (nuvem cinza)** até a Vercel emitir o certificado e, só depois, decidir se liga o proxy (o `circular` atual está com proxy ligado).
 3. **Código:** trocar o host fixo `circular.eokinha.com.br` em `next.config.ts` e `src/pages/_app.tsx` (AdSense só nesse host), `src/lib/suporte.ts` e `public/ads.txt`; metadados da home citam `mercadinho-universitario.vercel.app`.
@@ -216,12 +234,14 @@ A troca de **texto na tela** é código e entra em branch (Fase 1, primeiro PR).
 | 3 | Serviços (aluno prestador, aprovação, chat) | 4–6 dias |
 
 ## 9. Decisões do Lucas incorporadas
-1 nome trocado na tela, domínio `mundinho.eokinha.com.br`, repo depois com "sim" por ação · 2 Mercado como aba, sem novidade · 3 áreas separadas: Eventos, Ligas, Projetos (+ Serviços como terceira área) · 4 piloto só Unijorge · 5 aprovador como papel · 6 prestador só aluno com e-mail institucional · 7 carga fria vence sozinha em 30/12; conteúdo novo só real e aprovado antes · 8 auditoria de CPF/telefone/matrícula e atualização de Termos/Privacidade · 9 conteúdo só para logados do campus · 10 **só entidades criam evento, seletivo e vaga; cada entidade tem perfil administrado pelos próprios membros** · 11 **acesso só de aluno com e-mail institucional; ex-aluno fora do escopo** · 12 ligas e projetos na mesma tabela `entidades` com campo `tipo`, telas separadas · 13 **projetos também publicam eventos** · 14 **qualquer aluno verificado pede entidade, com contato do coordenador e comprovação em área privada; quem pede vira responsável e convida membros/responsáveis** · 15 **responsável administra; membro só aparece se aceitar** · 16 **sem limites 10/5** · 17 **aprovador inicial: Lucas; aprovar e reprovar registram motivo** · 18 **conteúdo inicial: ligas LACITE e NITE (dados só do Lucas ou públicos verificáveis), projetos fictícios rotulados, eventos "Lacite Opening" e "Carrer Day by Lacite" com data/local/vagas pendentes**.
+1 nome trocado na tela, domínio `mundinho.eokinha.com.br`, repo depois com "sim" por ação · 2 Mercado como aba, sem novidade · 3 áreas separadas: Eventos, Ligas, Projetos (+ Serviços como terceira área) · 4 piloto só Unijorge · 5 aprovador como papel · 6 prestador só aluno com e-mail institucional · 7 carga fria vence sozinha em 30/12; conteúdo novo só real e aprovado antes · 8 auditoria de CPF/telefone/matrícula e atualização de Termos/Privacidade · 9 conteúdo só para logados do campus · 10 **só entidades criam evento, seletivo e vaga; cada entidade tem perfil administrado pelos próprios membros** · 11 **acesso só de aluno com e-mail institucional; ex-aluno fora do escopo** · 12 ligas e projetos na mesma tabela `entidades` com campo `tipo`, telas separadas · 13 **projetos também publicam eventos (confirmado: seletivo só de liga, vaga só de projeto)** · 14 **qualquer aluno verificado pede entidade, com contato do coordenador e comprovação em área privada; quem pede vira responsável e convida membros/responsáveis** · 15 **responsável administra; membro só aparece se aceitar** · 16 **sem limites 10/5** · 17 **aprovador inicial: Lucas; aprovar e reprovar registram motivo** · 18 conteúdo inicial: ligas LACITE e NITE · 19 **busca pública autorizada; sem dado achado, placeholder `[Temporário]`; nunca inventar contato, logo ou responsável** · 20 **"Carrer Day by Lacite" está certo assim; ele e "Lacite Opening" entram como exemplos `[Fictício]`; projetos A e B fictícios** · 21 **responsável inicial das ligas: o Lucas** · 22 **domínio `mundinho.eokinha.com.br` autorizado na Vercel**.
 
 ## 10. Pontos que eu assumi (confirmar)
-a) "Mesmas capacidades de publicação" para liga e projeto: ambas publicam **eventos**; **seletivo continua só de liga e vaga só de projeto**, como já estava no modelo (liberar nos dois tipos custa uma linha de regra).
+a) **Confirmado pelo Lucas:** projetos e ligas publicam **eventos**; **seletivo só de liga e vaga só de projeto**.
 b) Convite de membro **e** de responsável só vale com o aceite do aluno convidado.
 c) O pedido de entidade dá ao solicitante o papel de responsável já no pedido, mas **nada publica nem aparece** antes da aprovação.
 d) Prazos de retenção da comprovação e do contato do coordenador (30 dias após reprovação, 12 meses após aprovação, 30 dias após encerrar, 90 dias se abandonado): proposta minha, a validar com revisão jurídica.
 e) Mantive só a proteção da fila do aprovador (2 pedidos pendentes por aluno, conta com 24 h); se o Lucas quiser sem nenhuma, saem.
-f) Nome do evento "Carrer Day by Lacite" fica **exatamente como o Lucas escreveu**, com aviso de "confirmar se é Career Day".
+f) **Confirmado:** o nome é "Carrer Day by Lacite", como escrito.
+g) Os eventos de exemplo ficam **dentro da LACITE** (liga real) com selo `[Fictício]`; se o Lucas achar arriscado, passam para uma entidade `[Fictício]`.
+h) Como o Lucas será responsável de LACITE e NITE e também aprovador, a aprovação dele é **autoaprovação** registrada no log.
