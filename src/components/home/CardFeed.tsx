@@ -10,7 +10,7 @@ interface Props {
   favoritado?: boolean;
 }
 
-// Um item do feed misturado (evento, vaga, nova liga/núcleo ou serviço), sempre na largura da coluna
+// Um item do feed misturado (evento, vaga, nova liga/núcleo ou serviço), sempre na largura da coluna (a mesma dos carrosséis)
 export default function CardFeed({ item, fixado = false, favoritado = false }: Props) {
   switch (item.tipo) {
     case "evento":
@@ -20,7 +20,7 @@ export default function CardFeed({ item, fixado = false, favoritado = false }: P
     case "entidade":
       return <CardEntidade entidade={item.entidade} largura="fluida" />;
     case "servico":
-      // Foto de anúncio é quadrada: numa coluna de blog ela ficaria enorme, então o card tem largura limitada
+      // Foto de anúncio é quadrada: numa coluna larga ela ficaria enorme, então o card tem largura limitada
       return (
         <div className="w-full max-w-xs mx-auto">
           <CardProduto produto={item.servico} largura="fluida" favoritado={favoritado} />

@@ -13,7 +13,7 @@ interface Props {
   favoritos: number[];
 }
 
-// Feed em estilo blog: uma coluna só, e mais conteúdo (20 itens por vez) aparece conforme o aluno rola.
+// Feed em estilo blog: uma coluna só, na mesma largura dos carrosséis (max-w-6xl), e mais conteúdo (20 itens por vez) aparece conforme o aluno rola.
 // As próximas páginas vêm do navegador, já com a sessão do aluno.
 export default function FeedHome({
   itensIniciais,
@@ -76,7 +76,7 @@ export default function FeedHome({
 
   return (
     <section aria-label="Novidades do campus" className="py-6">
-      <div className="max-w-xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-petroleo text-lg sm:text-xl font-bold tracking-tight">Novidades do campus</h2>
         <p className="text-tinta-suave text-sm mt-0.5">
           Eventos, vagas, novas ligas e serviços, do mais recente ao mais antigo.

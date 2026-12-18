@@ -16,11 +16,11 @@ export default function CardEvento({ evento, largura = "fixa", destaque = false 
   const onde = evento.local_texto ?? (evento.modalidade ? MODALIDADE[evento.modalidade] : null);
   return (
     <article
-      className={`${largura === "fluida" ? "w-full" : "w-64 shrink-0 snap-start"} bg-superficie border rounded-card overflow-hidden flex flex-col ${destaque ? "border-petroleo" : "border-borda"}`}
+      className={`${largura === "fluida" ? "w-full" : "w-64 shrink-0 snap-start"} bg-superficie border rounded-card overflow-hidden flex flex-col ${largura === "fluida" ? "md:flex-row" : ""} ${destaque ? "border-petroleo" : "border-borda"}`}
     >
-      {/* No feed (largura fluida) o evento ganha capa e descrição, como um post */}
+      {/* No feed (largura fluida) o evento ganha capa e descrição, como um post; em tela média ou maior a capa fica ao lado do texto */}
       {largura === "fluida" && evento.imagem_url && (
-        <div className="aspect-[16/9] bg-pagina overflow-hidden">
+        <div className="aspect-[16/9] md:aspect-auto md:w-72 lg:w-96 md:shrink-0 bg-pagina overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={evento.imagem_url} alt="" loading="lazy" className="w-full h-full object-cover" />
         </div>
