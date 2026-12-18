@@ -382,6 +382,7 @@ interface ProdutoComJoinsRaw {
   categoria_id: number;
   destaque: boolean;
   aceita_troca: boolean;
+  criado_em?: string;
   categorias: { id: number; nome: string } | { id: number; nome: string }[];
   lojas: LojaJoinRaw | LojaJoinRaw[];
 }
@@ -415,6 +416,7 @@ function mapearProdutoListagem(
     destaque: item.destaque,
     aceita_troca: item.aceita_troca,
     loja_verificada: isVerificado,
+    ...(item.criado_em ? { criado_em: item.criado_em } : {}),
   };
 }
 
@@ -454,6 +456,10 @@ export async function getProdutosFavoritos(
 interface GetProdutosFiltradosOpts {
   q?: string;
   categoria_id?: number;
+  // Várias categorias de uma vez (ex.: "Serviços" e as filhas); vale no lugar de categoria_id
+  categoria_ids?: number[];
+  // Só anúncios criados antes deste instante (cursor do feed da home)
+  criado_antes?: string;
   campus_id?: number;
   ordenar?: OrdenacaoProdutos;
   apenasDestaque?: boolean;
@@ -466,7 +472,7 @@ export async function getProdutosFiltrados(
   opts: GetProdutosFiltradosOpts = {},
   client: SupabaseClient = defaultClient
 ): Promise<ProdutoListagem[]> {
-  const { q, categoria_id, campus_id, ordenar = "recentes", apenasDestaque, apenasTroca, limite = 60, offset = 0 } = opts;
+  const { q, categoria_id, categoria_ids, criado_antes, campus_id, ordenar = "recentes", apenasDestaque, apenasTroca, limite = 60, offset = 0 } = opts;
 
   let query = client
     .from("produtos")
@@ -480,7 +486,9 @@ export async function getProdutosFiltrados(
     .eq("lojas.status", "ativo");
 
   if (q) query = query.ilike("nome", `%${q}%`);
-  if (categoria_id) query = query.eq("categoria_id", categoria_id);
+  if (categoria_ids && categoria_ids.length > 0) query = query.in("categoria_id", categoria_ids);
+  else if (categoria_id) query = query.eq("categoria_id", categoria_id);
+  if (criado_antes) query = query.lte("criado_em", criado_antes);
   if (apenasDestaque) query = query.eq("destaque", true);
   if (apenasTroca) query = query.eq("aceita_troca", true);
   // A RLS já limita ao campus do aluno; o filtro explícito cobre o admin (que lê tudo)

@@ -160,15 +160,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3 shrink-0 md:flex-1 md:basis-0">
           <Link
             href="/"
-            aria-label="Mundinho — página inicial"
+            aria-label="Mundinho, página inicial"
             className="shrink-0 rounded-controle focus-visible:outline-2 focus-visible:outline-petroleo focus-visible:outline-offset-2"
           >
-            <span className="hidden sm:block">
-              <Logo />
-            </span>
-            <span className="sm:hidden">
-              <Logo variante="simbolo" />
-            </span>
+            <Logo />
           </Link>
 
           {user && campusNome && (

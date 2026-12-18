@@ -550,7 +550,8 @@ Lucas é o dono do produto e decide escopo, visão e tudo que for irreversível.
 Antes de criar ou alterar qualquer UI, leia `DESIGN_SYSTEM.md`. Use apenas os tokens do `@theme`
 em `src/styles/globals.css`; não use hex soltos nem as cores padrão do Tailwind.
 
-- Marca: **Mundinho Universitário (M.U)** (curto: Mundinho) · slogan "Deixa circular." · logo via `src/components/Logo.tsx`
+- Marca: **Mundinho Universitário (M.U)** (curto: Mundinho) · mote "Mundinho: seu lugar no campus" · marca só em texto via `src/components/Logo.tsx` (sem símbolo)
+- Home e áreas (Eventos, Ligas e Núcleos, Projetos, Serviços): `docs/mundinho/home-b-spec.md`
 - Ícones: `lucide-react` (stroke 1.75, 16–20px); **sem emojis na interface**
 - Uma ação principal por tela em `bg-acao`; demais botões no padrão secundário
 - Selo de verificado: `src/components/SeloVerificado.tsx` (só o escudo; tocar explica o que é; é botão, não pode ficar dentro de link)

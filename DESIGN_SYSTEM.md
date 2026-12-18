@@ -3,8 +3,8 @@
 Fonte da verdade visual do projeto. Siga estas regras em toda tela nova ou alterada.
 
 ## Marca
-- Nome: **Mundinho Universitário (M.U)**; nome curto na tela e no logo: **Mundinho** (só o M maiúsculo). Slogan: "Deixa circular." Mote: "Mundinho Universitário (M.U). Economia no Campus."
-- Logo em `public/brand/` (`circular-logo.svg`, `circular-simbolo.svg`, `circular-simbolo-branco.svg`). Nas telas use o componente `src/components/Logo.tsx` (símbolo inline + nome na fonte carregada).
+- Nome: **Mundinho Universitário (M.U)**; nome curto na tela e no logo: **Mundinho** (só o M maiúsculo). Mote: "Mundinho: seu lugar no campus".
+- A marca é só texto: use o componente `src/components/Logo.tsx` (nome "Mundinho" na fonte carregada, sem símbolo). Ícone da aba: "M" branco sobre quadrado petróleo (`public/icon.svg`; `favicon.ico` e `apple-touch-icon.png` gerados a partir dele).
 - Voz: colega de curso confiável. "Você"; botões no imperativo; **sem emojis na interface**; erros dizem o próximo passo.
 
 ## Tokens (Tailwind v4, definidos em `src/styles/globals.css` no bloco `@theme`)

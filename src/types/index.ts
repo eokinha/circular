@@ -98,6 +98,7 @@ export interface ProdutoListagem {
   destaque: boolean;
   aceita_troca: boolean;
   loja_verificada?: boolean;
+  criado_em?: string; // só vem preenchido nas listagens que o pedem (feed da home)
 }
 
 export interface UsuarioModeracao {

@@ -171,7 +171,7 @@ export default function LoginPage({ avisoCompartilhado, previa }: Props) {
         </Head>
       )}
       <div className="bg-superficie p-8 rounded-card border border-borda">
-        <div className="flex justify-center mb-4"><Logo variante="simbolo" /></div>
+        <div className="flex justify-center mb-4"><Logo /></div>
         <h1 className="text-2xl font-bold text-petroleo mb-6 text-center">Entrar</h1>
 
         {msg && (

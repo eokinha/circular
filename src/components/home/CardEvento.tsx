@@ -1,0 +1,48 @@
+import { CalendarDays, MapPin } from "lucide-react";
+import { formatarDataEvento, rotuloMarca, type EventoResumo } from "@/lib/home";
+import Selo from "@/components/home/Selo";
+
+interface Props {
+  evento: EventoResumo;
+  largura?: "fixa" | "fluida";
+  destaque?: boolean; // evento próximo, fixado no topo do feed
+}
+
+const MODALIDADE = { presencial: "Presencial", online: "Online", hibrido: "Híbrido" } as const;
+
+// Sem página de detalhe até a Fase 1: o card só informa
+export default function CardEvento({ evento, largura = "fixa", destaque = false }: Props) {
+  const marca = rotuloMarca(evento, evento.titulo);
+  const onde = evento.local_texto ?? (evento.modalidade ? MODALIDADE[evento.modalidade] : null);
+  return (
+    <article
+      className={`${largura === "fluida" ? "w-full" : "w-64 shrink-0 snap-start"} bg-superficie border rounded-card p-4 flex flex-col gap-2 ${destaque ? "border-petroleo" : "border-borda"}`}
+    >
+      <p className="text-petroleo text-sm font-bold inline-flex items-center gap-1.5">
+        <CalendarDays size={16} strokeWidth={1.75} aria-hidden="true" />
+        {formatarDataEvento(evento.inicio_em)}
+      </p>
+      <h3 className="text-tinta font-semibold text-base leading-snug line-clamp-2">{evento.titulo}</h3>
+      <p className="text-tinta-suave text-xs">por {evento.entidade_nome}</p>
+      {onde && (
+        <p className="text-tinta-suave text-sm inline-flex items-center gap-1.5">
+          <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
+          <span className="line-clamp-1">{onde}</span>
+        </p>
+      )}
+      <div className="mt-auto pt-1 flex flex-wrap gap-1.5">
+        {destaque && (
+          <span className="rounded-pill text-xs font-semibold px-2.5 py-1 bg-petroleo-50 text-petroleo inline-flex">
+            Em breve
+          </span>
+        )}
+        {evento.vagas !== null && (
+          <span className="rounded-pill text-xs font-semibold px-2.5 py-1 bg-petroleo-50 text-petroleo inline-flex">
+            {evento.vagas} vagas
+          </span>
+        )}
+        <Selo texto={marca} />
+      </div>
+    </article>
+  );
+}

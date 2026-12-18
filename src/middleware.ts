@@ -75,7 +75,11 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/listagem") ||
     request.nextUrl.pathname.startsWith("/perfil") ||
     request.nextUrl.pathname.startsWith("/anuncio") ||
-    request.nextUrl.pathname.startsWith("/lojas");
+    request.nextUrl.pathname.startsWith("/lojas") ||
+    // Áreas da home (Eventos, Ligas e Núcleos, Projetos, Serviços): também só para logados
+    ["/eventos", "/ligas", "/projetos", "/servicos"].some(
+      (area) => request.nextUrl.pathname === area || request.nextUrl.pathname.startsWith(`${area}/`)
+    );
 
   // Chat: visitante vai para o login e volta para a conversa
   if (!user && request.nextUrl.pathname.startsWith("/mensagens")) {
