@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CalendarDays, MapPin } from "lucide-react";
 import { formatarDataEvento, rotuloMarca, type EventoResumo } from "@/lib/home";
 import Selo from "@/components/home/Selo";
@@ -6,12 +7,13 @@ interface Props {
   evento: EventoResumo;
   largura?: "fixa" | "fluida";
   destaque?: boolean; // evento próximo, fixado no topo do feed
+  rodape?: ReactNode; // curtir e comentar (só no feed)
 }
 
 const MODALIDADE = { presencial: "Presencial", online: "Online", hibrido: "Híbrido" } as const;
 
 // Sem página de detalhe até a Fase 1: o card só informa
-export default function CardEvento({ evento, largura = "fixa", destaque = false }: Props) {
+export default function CardEvento({ evento, largura = "fixa", destaque = false, rodape }: Props) {
   const marca = rotuloMarca(evento, evento.titulo);
   const onde = evento.local_texto ?? (evento.modalidade ? MODALIDADE[evento.modalidade] : null);
   return (
@@ -54,6 +56,7 @@ export default function CardEvento({ evento, largura = "fixa", destaque = false 
           )}
           <Selo texto={marca} />
         </div>
+        {rodape && <div className="mt-1 pt-2 border-t border-borda">{rodape}</div>}
       </div>
     </article>
   );

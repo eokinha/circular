@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import CardFeed from "@/components/home/CardFeed";
 import { getPaginaFeed } from "@/lib/home-queries";
+import { getInteracoes } from "@/lib/interacoes-queries";
+import type { Interacao } from "@/lib/interacoes";
 import { supabase } from "@/lib/supabase";
 import type { CursorFeed, ItemFeed } from "@/lib/home";
 
@@ -30,6 +32,8 @@ export default function FeedHome({
   const carregando = useRef(false);
   const [mostrandoCarga, setMostrandoCarga] = useState(false);
   const sentinela = useRef<HTMLDivElement>(null);
+  const [interacoes, setInteracoes] = useState<Record<string, Interacao>>({});
+  const jaPedidos = useRef(new Set<string>());
 
   const carregarMais = useCallback(async () => {
     if (!cursor || carregando.current) return;
@@ -72,6 +76,19 @@ export default function FeedHome({
     return () => observador.disconnect();
   }, [cursor, erro, carregarMais]);
 
+  // Contagens de curtidas e comentários dos eventos e vagas que ainda não foram pedidas (uma chamada por página).
+  // Se o banco não responder, o feed segue normal, só sem os botões.
+  useEffect(() => {
+    const novos = itens
+      .map((i) => (i.tipo === "evento" ? i.evento.id : i.tipo === "vaga" ? i.vaga.id : null))
+      .filter((id): id is string => id !== null && !jaPedidos.current.has(id));
+    if (novos.length === 0) return;
+    novos.forEach((id) => jaPedidos.current.add(id));
+    void getInteracoes(supabase, novos).then((mapa) => {
+      setInteracoes((atuais) => ({ ...atuais, ...mapa }));
+    });
+  }, [itens]);
+
   if (itens.length === 0) return null;
 
   return (
@@ -89,6 +106,7 @@ export default function FeedHome({
                 item={item}
                 fixado={fixados.has(item.chave)}
                 favoritado={item.tipo === "servico" && favoritos.includes(item.servico.id)}
+                interacoes={interacoes}
               />
             </li>
           ))}

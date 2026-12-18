@@ -1,6 +1,7 @@
 # Curtidas e comentários no feed do Mundinho
 
-Estado: **proposta + rascunho de migração (`db/migrations/38_curtidas_comentarios_feed.sql`), nada aplicado, nada testado no banco.**
+Estado: **rascunho de migração (`db/migrations/38_curtidas_comentarios_feed.sql`) e telas prontas no código; migração NÃO aplicada e SQL NÃO testado no banco.**
+Enquanto a 38 não estiver no banco, o feed funciona como antes e os botões de curtir e comentar simplesmente não aparecem (a consulta de contagens falha em silêncio).
 Ligada à home B (`home-b-spec.md`): o feed "Novidades do campus" ganha interação, mas o conteúdo continua controlado.
 
 ## Decisões do Lucas
@@ -48,6 +49,14 @@ Desfazer: `docs/mundinho/rollback-38.sql` (apaga as 3 tabelas e as funções; ap
 - Comentar: abre a lista **no próprio card** (sem trocar de página), com campo de texto (contador de 500) e botão principal "Comentar". "Ver mais comentários" busca os próximos 20. Cada comentário tem "Denunciar" (de outros) ou "Apagar" (meu), e "Ocultar" para o moderador.
 - Contagens do feed vêm de **uma** chamada `interacoes_das_publicacoes` por página de 20.
 - Os carrosséis da home **não** ganham curtida nem comentário (só o feed).
+
+## O que já está no código (branch `feat/interacoes-feed`)
+
+- `src/lib/interacoes.ts` (lógica pura, 14 testes novos em `__tests__/interacoes.test.ts`): mapeamento das respostas do banco, curtida otimista e idempotente, validação do comentário (mesmas regras do banco), rótulos, tempo relativo, mensagens de erro.
+- `src/lib/interacoes-queries.ts`: chamadas às 7 funções da migração 38 (contagens em pedaços de 60).
+- `src/components/home/BarraInteracao.tsx` (Curtir e Comentar com contagens) e `ComentariosPublicacao.tsx` (lista de 20 em 20, comentar, apagar, denunciar com motivo, ocultar para moderador).
+- `CardEvento` e `CardVaga` aceitam `rodape`; `CardFeed` só coloca a barra quando o banco devolveu as contagens; `FeedHome` pede as contagens de cada página de itens (uma chamada).
+- Não confere ainda: o comportamento com o banco real (depende da migração 38) e o visual logado.
 
 ## Pendências e riscos (honestos)
 

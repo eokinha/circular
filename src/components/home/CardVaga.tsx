@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Clock } from "lucide-react";
 import { rotuloMarca, rotuloRemuneracao, type VagaResumo } from "@/lib/home";
 import Selo from "@/components/home/Selo";
@@ -5,9 +6,10 @@ import Selo from "@/components/home/Selo";
 interface Props {
   vaga: VagaResumo;
   largura?: "fixa" | "fluida";
+  rodape?: ReactNode; // curtir e comentar (só no feed)
 }
 
-export default function CardVaga({ vaga, largura = "fixa" }: Props) {
+export default function CardVaga({ vaga, largura = "fixa", rodape }: Props) {
   const marca = rotuloMarca(vaga, vaga.titulo);
   const remuneracao = rotuloRemuneracao(vaga.remunerada);
   return (
@@ -34,6 +36,7 @@ export default function CardVaga({ vaga, largura = "fixa" }: Props) {
         )}
         <Selo texto={marca} />
       </div>
+      {rodape && <div className="mt-1 pt-2 border-t border-borda">{rodape}</div>}
     </article>
   );
 }
