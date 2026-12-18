@@ -1,45 +1,62 @@
-# Conteúdo inicial proposto (para o Lucas aprovar antes de qualquer publicação)
+# Conteúdo inicial proposto (rev 3, para o Lucas aprovar antes de qualquer publicação)
 
-Regra: **nada abaixo está criado nem publicado**, e eu **não invento** evento, liga, projeto, anúncio, data, local ou contato.
-Cada item diz **quem fornece a informação real**. Só entra no ar o que o Lucas aprovar e que tenha uma fonte verificável.
+Regra: **nada abaixo está criado nem publicado em produção**. Eu **não invento** descrição, contato, logo, data, local nem vagas de entidade real.
+Só entra no ar o que o Lucas aprovar, e cada dado real tem **fonte**: o que o Lucas fornecer ou o que for público e verificável.
 Os 180 anúncios da carga fria (lojas 1 a 5) ficam como estão e vencem sozinhos em **30/12/2026** (decisão do Lucas, opção C1).
 
-## 1. Entidades (pré-requisito: sem entidade aprovada não há evento)
+Regra de marca: o que não é real aparece sempre com o selo **FICTÍCIO** (nome começa com `[Fictício]`), em toda tela e no dado.
 
-| # | Proposta | Quantidade-alvo | Quem fornece a informação | Aprovação |
-|---|---|---|---|---|
-| E1 | Perfis de **ligas acadêmicas reais da Unijorge** | 3 a 5 | o Lucas diz quais ligas; cada liga manda nome, descrição, logo, contato (Instagram/e-mail) e quem serão os gestores | autorização da própria liga + aprovador (Lucas) |
-| E2 | Perfis de **projetos reais** (extensão, pesquisa, social) | 2 a 3 | o Lucas ou a coordenação dos projetos | idem |
+## 1. Ligas reais (Unijorge)
 
-Os gestores criam o próprio perfil na plataforma depois que a Fase 1 estiver no ar; o aprovador só aprova. Eu não crio perfil por eles.
+| # | Entidade | Tipo | Dados que já tenho | Dados que faltam (campo fica **pendente**) | Fonte |
+|---|---|---|---|---|---|
+| E1 | **LACITE** | liga | só o nome, como o Lucas escreveu | nome por extenso, descrição, curso/área, logo, contato público (Instagram/e-mail), responsáveis, coordenador do curso, comprovação de criação | Lucas, ou fonte pública verificável (link anotado no campo) |
+| E2 | **NITE** | liga | só o nome, como o Lucas escreveu | idem | idem |
 
-## 2. Eventos reais (publicados pelas entidades acima)
+- Os perfis reais **não são criados por mim**: o responsável de cada liga faz o pedido no app (com comprovação e coordenador, guardados em área privada) e o Lucas aprova com motivo registrado. Se o Lucas preferir, ele mesmo pode ser o responsável inicial de cada uma até a liga assumir (precisa dizer).
+- Não pesquisei nem coletei nenhum dado público de LACITE e NITE ainda. Se o Lucas autorizar, eu procuro fontes públicas e **mostro o link junto de cada dado** para ele conferir antes de usar qualquer coisa.
 
-| # | Proposta | Quantidade-alvo | Fonte | Observação |
-|---|---|---|---|---|
-| V1 | **1 a 2 eventos futuros por entidade**, os que ela já tem marcados | 5 a 10 no lançamento | gestores das ligas/projetos (nome, data, hora, local, link de inscrição) | só evento com data confirmada pela entidade |
-| V2 | Eventos de calendário da instituição (ex.: semana acadêmica, se existir) | a definir | calendário oficial da Unijorge ou contato da coordenação | só com autorização da instituição; sem copiar texto sem permissão |
-| V3 | Evento de **lançamento do Mundinho** | 1 | o Lucas (se quiser fazer) | precisa de entidade própria "Mundinho" aprovada |
+## 2. Projetos **fictícios** (só exemplo)
 
-Para a vitrine de **teste local** (nunca em produção) posso usar dados claramente fictícios marcados como "TESTE".
+| # | Proposta | Como aparece | Observação |
+|---|---|---|---|
+| P1 | 1 projeto de exemplo, tipo `projeto`, com nome genérico, por ex. `[Fictício] Projeto Exemplo A` | selo FICTÍCIO em toda tela; sem "vou"/"quero participar"; fora de notificações e contagens | criado só por admin (RPC), removível de uma vez |
+| P2 | 1 segundo projeto de exemplo, `[Fictício] Projeto Exemplo B`, com 1 vaga de exemplo | idem | só para mostrar o filtro "tem vaga aberta" |
 
-## 3. Anúncios reais no Mercado (no lugar da carga fria)
+Texto, categoria e vaga dos exemplos serão **claramente genéricos** (ex.: "descrição de exemplo"), sem nome de pessoa, curso ou empresa reais.
+**Para o Lucas decidir:** se quer 1 ou 2 projetos de exemplo e se aprova esses nomes; nada é inserido em produção sem o "sim" dele.
 
-| # | Proposta | Quantidade-alvo | Fonte | Observação |
-|---|---|---|---|---|
-| M1 | Convidar **alunos reais** para publicar 1 anúncio de verdade cada (livro, material, uniforme) | 10 no lançamento | alunos convidados pelo Lucas, que anunciam pelo próprio app | o app já exige e-mail do campus; fotos próprias |
-| M2 | Ligas que vendam algo de verdade (camisa, ingresso) | opcional | gestores da liga | só se a liga quiser |
-| M3 | Estado vazio caprichado ("Seja o primeiro a anunciar") quando não houver anúncio | 1 tela | eu (código, na Fase 1) | texto simples, sem anúncio falso |
+## 3. Eventos (publicados pelas entidades; hoje só rascunho/planejamento)
 
-## 4. O que o Lucas precisa decidir/fornecer
+| # | Evento | Entidade | Nome como o Lucas escreveu | Data | Local | Vagas | Estado inicial |
+|---|---|---|---|---|---|---|---|
+| V1 | **Lacite Opening** | LACITE | `Lacite Opening` | pendente | pendente | pendente | rascunho; **não publica** sem data de início |
+| V2 | **Carrer Day by Lacite** | LACITE | `Carrer Day by Lacite` (o Lucas vai confirmar se é **"Career Day"**; não corrigi sozinho) | pendente | pendente | pendente | rascunho; idem |
 
-1. Quais **ligas e projetos** convidar (E1/E2) e como contatá-los.
-2. Se o **evento de lançamento** (V3) acontece.
-3. Quem serão os **primeiros 10 alunos** do Mercado (M1).
-4. Se quer contatar a instituição para usar o **calendário oficial** (V2).
+- Descrição, imagem, link de inscrição, modalidade (presencial/online/híbrido): **pendentes**, sem preenchimento por suposição.
+- O banco impede publicar evento sem data de início; ao receber data, local e vagas do Lucas, o responsável da LACITE (ou o Lucas, se for o responsável inicial) publica.
+- Os dois eventos dependem de a LACITE estar aprovada (item E1).
+- Eventos da NITE, de projetos reais ou do calendário oficial da instituição: **não propostos**; entram se o Lucas informar.
 
-## 5. Linha do tempo sugerida (referência, sem compromisso)
+## 4. Mercado (no lugar da carga fria)
 
-- Hoje (18/12): spec aprovada pelo Lucas.
-- 30/12: carga fria vence sozinha; Mercado fica sem anúncios até haver anúncios reais.
-- Fase 1 no ar (depois do "sim" de cada ação de produção) → gestores criam perfis → aprovação → primeiros eventos reais.
+| # | Proposta | Fonte | Observação |
+|---|---|---|---|
+| M1 | Convidar **alunos reais** para postar 1 anúncio de verdade cada (livro, material, uniforme) | alunos convidados pelo Lucas | meta de referência: 10; sem anúncio inventado |
+| M2 | Ligas que vendam algo de verdade (camisa, ingresso) | responsáveis da liga | opcional |
+| M3 | Estado vazio ("Seja o primeiro a anunciar") quando não houver anúncio | eu (código, Fase 1) | texto simples |
+
+## 5. O que o Lucas precisa fornecer ou decidir
+
+1. LACITE e NITE: nome por extenso, descrição, logo, contato e quem serão os responsáveis (ou autorizar eu buscar só fonte pública, com link).
+2. Os dois eventos da LACITE: **data, local e vagas**, e se o nome é **"Career Day"**.
+3. Projetos fictícios: 1 ou 2? Os nomes `[Fictício] Projeto Exemplo A/B` servem?
+4. Quem será o responsável inicial das ligas até elas assumirem (o Lucas ou cada liga).
+5. Quem serão os primeiros alunos do Mercado (M1).
+
+## 6. Como entra em produção (cada passo com "sim" separado)
+
+1. Fase 1 no ar (merge na `main`, migrações, domínio) → cada um é um "sim".
+2. Inserir **projetos fictícios** em produção → "sim" próprio, com a lista exata do que será inserido.
+3. Pedido de LACITE e NITE feito pelos responsáveis e aprovado pelo Lucas (com motivo).
+4. Evento sai de rascunho para publicado quando houver data.

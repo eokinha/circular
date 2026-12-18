@@ -84,3 +84,14 @@ Feita só com `SELECT` de contagem em `public.usuarios`, sem mostrar valores e s
 
 Leitura: os 5 registros com CPF, telefone, senha legada e matrícula são as contas fictícias das lojas 1 a 5. **Nenhuma conta de aluno real guarda CPF ou telefone.**
 Isso reduz o risco LGPD, mas as colunas continuam existindo e a RPC `meu_usuario` ainda devolve `cpf`. Remover coluna ou limpar esses 5 registros continua dependendo de "sim" separado (B6), com backup. Observação: se a carga fria for apagada no futuro, esses 5 registros saem junto; por ora ficam, porque o Lucas escolheu deixar vencer.
+
+
+## 6. Novos dados pessoais previstos no Mundinho (rev 3)
+
+| Dado | De quem | Onde fica | Quem vê | Retenção proposta |
+|---|---|---|---|---|
+| Documento de comprovação de criação da liga/projeto | aluno solicitante (e quem consta no documento) | bucket **privado**, sem leitura pública | só aprovador/admin, por URL assinada de 60 s, com registro de acesso | 30 dias após reprovar; 12 meses após aprovar; 30 dias após encerrar; 90 dias se abandonado |
+| Nome e contato do coordenador do curso | **terceiro** (não é usuário e não consentiu no app) | `entidade_solicitacoes`, sem `SELECT` para aluno | só aprovador/admin | mesmos prazos (apagados ou limpos pelo job) |
+| Motivo de aprovação/reprovação | decisão do aprovador | `entidade_decisoes` (só inserção) | aprovador; motivo da reprovação também ao solicitante | mantido, **sem** dado pessoal do coordenador |
+
+Nunca exibidos em tela pública. A Política de Privacidade precisa citar os dois primeiros, a finalidade (confirmar que a entidade existe antes de publicar), o prazo e o canal para o coordenador pedir exclusão. Revisão jurídica antes de divulgar.

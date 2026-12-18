@@ -1,9 +1,11 @@
-# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 2, 2026-12-18)
+# Mundinho Universitário (M.U) — Fase 0: especificação (revisão 3, 2026-12-18)
 
 Status: **proposta para aprovação**. Nenhum código de funcionalidade, migração ou ação em produção foi feito.
 Base: `main` em 885b025 (Circular). Decisões do Lucas de 2026-12-18 (resumo no fim).
 Convenção: o modelo segue o padrão atual do repo (nomes em português, RLS por campus, escrita só por RPC,
 `GRANT` de coluna mínimo como na migração 18, migração nova numerada em `db/migrations/`).
+
+**O que mudou na revisão 3:** projetos publicam eventos como as ligas (seletivo continua só de liga e vaga só de projeto); qualquer aluno verificado pede a criação de uma entidade, informa o contato do coordenador e anexa a comprovação, guardados em **área privada** com prazo de retenção; quem pede vira **responsável** e pode adicionar membros e outros responsáveis (todos aceitam o convite); **sem limites** de eventos ou criações por dia (removidos 10/5); aprovação e reprovação **sempre com motivo registrado**; aprovador inicial é o Lucas (`is_admin`); entidades **fictícias** passam a ter marca obrigatória em toda tela; evento pode existir como rascunho com data/local pendentes.
 
 **O que mudou na revisão 2:** domínio definido (`mundinho.eokinha.com.br`); só **entidades** (ligas e projetos aprovados) publicam eventos, seletivos e vagas, e alunos não criam evento; acesso só de **aluno com e-mail institucional**, ex-aluno saiu do escopo; Serviços virou terceira área própria; confirmada a tabela única `entidades` com campo `tipo`.
 
@@ -11,9 +13,9 @@ Convenção: o modelo segue o padrão atual do repo (nomes em português, RLS po
 
 | Área no app | O que é | Quem publica | Fase |
 |---|---|---|---|
-| **Eventos** | agenda do campus | **só entidade ativa** (liga ou projeto aprovado), pelos membros que a administram | 1 |
-| **Ligas** | perfis de ligas acadêmicas + processos seletivos | membros gestores da liga (aprovada) | 1 (perfil) e 2 (seletivos) |
-| **Projetos** | perfis de projetos (extensão, pesquisa, social...) + vagas | membros gestores do projeto (aprovado) | 1 (perfil) e 2 (vagas) |
+| **Eventos** | agenda do campus | **só entidade ativa** (liga ou projeto aprovado), pelos responsáveis dela | 1 |
+| **Ligas** | perfis de ligas acadêmicas + eventos + processos seletivos | responsáveis da liga (aprovada) | 1 (perfil e eventos) e 2 (seletivos) |
+| **Projetos** | perfis de projetos (extensão, pesquisa, social...) + eventos + vagas | responsáveis do projeto (aprovado) | 1 (perfil e eventos) e 2 (vagas) |
 | **Mercado** | o comércio atual (lojas/produtos), sem funções novas | aluno verificado | já existe |
 | **Serviços** | prestadores de serviço, área própria (terceira área, depois de Ligas e Projetos) | aluno prestador aprovado | 3 (modelado aqui, construído depois) |
 
@@ -31,17 +33,18 @@ Ex-aluno **saiu do escopo**; não há coluna `vinculo` nem fluxo de aprovação 
 | Papel | Onde vive | Como se obtém | Pode |
 |---|---|---|---|
 | Visitante | — | — | ver só a página de apresentação |
-| Aluno | `usuarios` + e-mail do campus confirmado | cadastro com e-mail institucional (como hoje) | ler tudo do campus, "vou" / "tenho interesse" / "quero participar", conversar, denunciar, anunciar no Mercado, **pedir a criação de uma liga ou projeto** |
-| Gestor de entidade | `entidade_membros.papel = 'gestor'` | quem pede a entidade vira o primeiro gestor; gestores adicionam outros | administrar o perfil, adicionar/remover membros, publicar eventos, seletivos e vagas, ver quem pediu para participar |
-| Membro de entidade | `entidade_membros.papel = 'membro'` | convite aceito (opt-in) | aparecer no perfil da entidade; **não publica** |
+| Aluno | `usuarios` + e-mail do campus confirmado | cadastro com e-mail institucional (como hoje) | ler tudo do campus, "vou" / "tenho interesse" / "quero participar", conversar, denunciar, anunciar no Mercado, **pedir a criação de uma liga ou projeto** (qualquer aluno verificado) |
+| **Responsável** da entidade | `entidade_membros.papel = 'responsavel'` | **quem pede a entidade já vira responsável** (a entidade só publica depois de aprovada); outros alunos viram responsáveis por convite aceito | administrar o perfil, convidar membros e outros responsáveis, remover membros, publicar eventos e, conforme o tipo, seletivos (liga) ou vagas (projeto), ver quem pediu para participar |
+| Membro de entidade | `entidade_membros.papel = 'membro'` | convite do responsável **aceito pelo aluno** (opt-in) | só aparece no perfil da entidade, e só se aceitou; **não publica** |
 | Prestador | `prestadores` (Fase 3) | aluno com e-mail institucional, aprovado | publicar serviço |
-| **Aprovador** | `papeis_sistema.papel = 'aprovador'` | concedido por admin (RPC), revogável | aprovar/reprovar entidades e prestadores, com motivo |
+| **Aprovador** | `papeis_sistema.papel = 'aprovador'` | concedido por admin (RPC), revogável; **no início, o Lucas** (já coberto por `is_admin`) | aprovar/reprovar entidades e prestadores, **sempre registrando o motivo**; ver a comprovação e o contato do coordenador |
 | Admin | `usuarios.is_admin` (já existe) | definido no banco | tudo do aprovador + moderação atual + conceder/revogar papéis |
 | Moderador de campus | `papeis_sistema.papel = 'moderador_campus'` | futuro (Fase 5) | moderar denúncias do próprio campus |
 
 O papel de aprovador é **dado em tabela, não nome fixo no código** (decisão 5). `is_admin` implica aprovador.
-Toda concessão fica registrada (quem, quando, revogação). "Administrado pelos próprios membros" = gestores da entidade
+Toda concessão fica registrada (quem, quando, revogação). "Administrado pelos próprios membros" = os **responsáveis** da entidade
 mandam no perfil; a plataforma só interfere por aprovação inicial, denúncia e moderação.
+Convite para membro ou responsável **só vale quando o aluno convidado aceita** (ninguém vira responsável ou aparece num perfil sem querer).
 
 ## 3. Modelo de dados proposto (Fase 1 e 2)
 
@@ -59,15 +62,22 @@ entidades             id, instituicoes_id, tipo ('liga'|'projeto'), nome, slug, 
                       aprovado_por, aprovado_em, criado_por, criado_em
                       -- campos só de liga: area_academica ; só de projeto: categoria_projeto, orientador
                       -- (colunas anuláveis + CHECK por tipo; sem jsonb)
-entidade_membros      entidade_id, usuario_id, papel ('gestor'|'membro'), status ('convidado'|'ativo'),
-                      exibir_no_perfil (bool, padrão false), criado_em
+                      ficticio (bool, padrão false)  -- exemplo/teste: ver "Entidades fictícias"
+entidade_membros      entidade_id, usuario_id, papel ('responsavel'|'membro'), status ('convidado'|'ativo'|'recusado'),
+                      exibir_no_perfil (bool, padrão false; só vira true com o aceite), convidado_por, criado_em
+entidade_solicitacoes entidade_id, solicitante_id, coordenador_nome, coordenador_contato,
+                      comprovacao_path (arquivo no bucket PRIVADO), comprovacao_tipo, enviado_em,
+                      reter_ate, apagado_em   -- dados pessoais: ver item 6
+entidade_decisoes     entidade_id, decisao ('aprovada'|'reprovada'|'pausada'|'reativada'), motivo TEXT NOT NULL,
+                      decidido_por, decidido_em   -- só inserção (log), ninguém edita nem apaga
 
-publicacoes (base)    id, instituicoes_id, entidade_id NOT NULL, autor_id (membro gestor que publicou),
+publicacoes (base)    id, instituicoes_id, entidade_id NOT NULL, autor_id (responsável que publicou),
                       tipo ('evento'|'aviso'|'seletivo'|'vaga'), titulo, descricao,
                       imagem_url, status ('rascunho'|'publicada'|'encerrada'|'removida'),
                       publicada_em, expira_em, criado_em
-  eventos             publicacao_id PK, inicio_em, fim_em, modalidade ('presencial'|'online'|'hibrido'),
-                      local_texto, link_externo, vagas NULL, categoria_evento
+  eventos             publicacao_id PK, inicio_em NULL, fim_em NULL, modalidade NULL ('presencial'|'online'|'hibrido'),
+                      local_texto NULL, link_externo, vagas NULL, categoria_evento
+                      CHECK (status <> 'publicada' OR inicio_em IS NOT NULL)  -- rascunho pode ter data/local pendentes
   seletivos           publicacao_id PK  (tipo 'seletivo', só entidade tipo liga): inscricao_ate, requisitos, link_inscricao, etapas
   vagas_projeto       publicacao_id PK  (tipo 'vaga', só entidade tipo projeto): funcao, requisitos, carga_horaria_semanal,
                       remunerada (bool), prazo
@@ -79,39 +89,70 @@ prestadores (Fase 3)  usuario_id, instituicoes_id, categoria, descricao, faixa_p
 ```
 
 Decisões de modelagem:
-- **`entidade_id NOT NULL` em toda publicação**: como só entidades publicam, aluno nenhum cria `publicacao` direto. A RPC de criar exige que o chamador seja gestor **ativo** de entidade **ativa**.
+- **`entidade_id NOT NULL` em toda publicação**: como só entidades publicam, aluno nenhum cria `publicacao` direto. A RPC de criar exige que o chamador seja **responsável ativo** de entidade **ativa**. **Sem limite numérico** de eventos ou criações por dia (decisão do Lucas).
+- **Dados pendentes**: um evento pode ser salvo como `rascunho` com data, local e vagas vazios; o banco **não deixa publicar** sem data de início. Nada é preenchido por suposição.
 - **Uma base + tabelas 1:1 por tipo** (em vez de uma tabela gigante ou 4 tabelas soltas): RLS, denúncia, expiração e busca ficam num lugar só; colunas tipadas por tipo.
 - **Campus em toda linha** (`instituicoes_id` copiado da entidade na criação, imutável): RLS é `instituicoes_id = campus do aluno`, igual ao padrão da migração 19. Fora do campus: só leitura por link, via RPC, como hoje.
 - **Escrita só por RPC** com validação (papel, limites, expiração) e `REVOKE` para `anon`; coluna nova lida/gravada pelo cliente recebe `GRANT` de coluna.
 - **Tipo de publicação x tipo de entidade** (seletivo só em liga, vaga só em projeto) não cabe em `CHECK` de uma tabela só, porque cruza duas tabelas. Fica garantido na RPC e por um `TRIGGER` de segurança em `seletivos` e `vagas_projeto`.
 - **Expiração**: evento passa a `encerrada` depois de `fim_em` (ou `inicio_em` + 1 dia); seletivo e vaga ao fim do prazo; sem prazo, 60 dias (igual ao Mercado). Job de limpeza como o das RPCs de vencimento atuais.
 - **Entidade pausada, reprovada ou suspensa** esconde as publicações dela (RLS olha `entidades.status = 'ativa'`).
+- **Aprovar, reprovar, pausar e reativar** passam por uma RPC que exige `motivo` não vazio e grava em `entidade_decisoes`. O motivo da reprovação aparece para quem pediu; o da aprovação fica interno.
 - **Chat**: `conversas` hoje exige `produto_id/loja_id/comprador/vendedor`. Para "quero participar" e contato com prestador, a tabela precisa de um contexto genérico (`contexto_tipo` + `contexto_id`, mantendo `produto_id` para o Mercado). É a única mudança em tabela existente; fica na Fase 2.
 - **Mercado**: sem alteração de esquema. Entra no feed por consulta própria, não por cópia.
 
+### Criação de entidade: pedido, comprovação e dados privados
+1. Qualquer aluno verificado abre o pedido: tipo (liga/projeto), nome, descrição, curso/área, contato público, **nome e contato do coordenador do curso** e **anexo com a comprovação de criação** (documento).
+2. A entidade nasce `pendente` e o aluno já é **responsável** dela, mas nada dela aparece nem publica até ser aprovada.
+3. O aprovador abre a comprovação, confere (e pode ligar para o coordenador; essa ação é dele, o sistema não contata ninguém), e **aprova ou reprova com motivo**.
+4. Depois de ativa, o responsável convida outros alunos como membros ou responsáveis.
+
+Armazenamento privado (nada disso é exibido publicamente em nenhuma tela):
+- **Bucket novo e privado** no Supabase Storage (ex.: `comprovacoes-entidades`), **sem política de leitura pública** e sem política de leitura para `authenticated`. Os buckets atuais (`lojas`, `produtos`) são de imagens públicas e **não servem** para isso.
+- Envio: o app pede uma URL de envio assinada por RPC/rota do servidor, no caminho `{solicitacao_id}/arquivo`; só o próprio solicitante envia, e só uma vez por pedido. Tipos aceitos: PDF, JPG e PNG, até 5 MB, conferindo o tipo real do arquivo (não só a extensão).
+- Leitura: só **aprovador/admin**, por URL assinada **curta** (60 s) gerada no servidor depois de checar o papel. O solicitante vê apenas o status do pedido e o motivo da decisão.
+- `entidade_solicitacoes` fica com RLS ligada, sem `SELECT` para o aluno comum; leitura só por RPC do aprovador.
+- Cada abertura da comprovação por um aprovador gera um registro (quem, quando).
+
+**Prazo de retenção proposto** (precisa constar na Política de Privacidade e passar por revisão jurídica):
+| Situação | Documento e contato do coordenador são apagados |
+|---|---|
+| Pedido reprovado | 30 dias depois da decisão (tempo para o aluno contestar) |
+| Entidade aprovada | 12 meses depois da aprovação (tempo para contestar uma aprovação indevida), depois o arquivo é apagado e os campos do coordenador são limpos |
+| Entidade encerrada ou removida | 30 dias depois do encerramento |
+| Pedido abandonado (sem decisão) | 90 dias depois do envio |
+Um job de limpeza apaga o arquivo do bucket, limpa `coordenador_nome` e `coordenador_contato`, e preenche `apagado_em`. `entidade_decisoes` (motivo e decisão) **fica** sem dado pessoal do coordenador.
+
+### Entidades fictícias (exemplos)
+Para mostrar como o app fica sem inventar organização real, `entidades.ficticio = true` marca um **exemplo**:
+- selo **"FICTÍCIO"** visível em **toda tela** que mostre a entidade (diretório, perfil, evento, vaga, busca, compartilhamento) e o nome sempre começa com `[Fictício]` no dado;
+- fora de busca de e-mail, de notificações e de qualquer contagem pública; "vou"/"quero participar" ficam desligados nelas;
+- todo o conteúdo de uma entidade fictícia herda a marca; um único comando (com "sim") remove todas de uma vez;
+- criar entidade fictícia só por RPC de admin; aluno comum nunca marca `ficticio`.
+
 ### Ligas e projetos na mesma tabela `entidades` (confirmado)
 Sim: uma tabela, campo `tipo`, **telas e fluxos separados** (diretório, perfil e painel de liga diferentes dos de projeto).
-Motivo técnico contra: **nenhum que bloqueie**. Pontos de atenção: (1) as colunas exclusivas de cada tipo ficam anuláveis, com `CHECK` por tipo, o que é aceitável com 2 tipos e poucos campos; (2) a regra "seletivo só em liga, vaga só em projeto" precisa de `TRIGGER` (item acima); (3) se no futuro os dois tipos divergirem muito (ex.: liga com mensalidade), dá para separar em tabelas filhas `ligas`/`projetos` 1:1 sem quebrar a API, porque o app fala com RPCs. Vantagens: aprovação, membros, denúncia, busca e RLS escritos uma vez só.
+Motivo técnico contra: **nenhum que bloqueie**. Pontos de atenção: (1) as colunas exclusivas de cada tipo ficam anuláveis, com `CHECK` por tipo, o que é aceitável com 2 tipos e poucos campos; (2) a regra "evento nos dois tipos; seletivo só em liga; vaga só em projeto" precisa de `TRIGGER` (item acima) e é uma linha só para liberar seletivo ou vaga nos dois tipos, se o Lucas mudar de ideia; (3) se no futuro os dois tipos divergirem muito (ex.: liga com mensalidade), dá para separar em tabelas filhas `ligas`/`projetos` 1:1 sem quebrar a API, porque o app fala com RPCs. Vantagens: aprovação, membros, denúncia, busca e RLS escritos uma vez só.
 
 ## 4. Tipos de post por área e fluxos
 
 ### Eventos (Fase 1)
-- Tipo: `evento`. **Quem cria:** gestor ativo de uma entidade ativa (liga ou projeto). Aluno comum **não cria evento**; ele vê, marca "vou", salva, compartilha e denuncia.
-- Limites iniciais propostos (ajustáveis): 10 eventos ativos por entidade e 5 criações por dia por entidade.
-- Fluxo: rascunho → publicada (filtro Vettly no título/descrição; `block` não publica, `flag` vai para a fila do admin, como em `moderacao.ts`) → encerrada automático.
+- Tipo: `evento`. **Quem cria:** responsável ativo de uma entidade ativa (liga **ou projeto**, mesmas capacidades). Aluno comum **não cria evento**; ele vê, marca "vou", salva, compartilha e denuncia.
+- **Sem limite** de eventos ativos nem de criações por dia (decisão do Lucas). Proteção fica na aprovação da entidade, no filtro de texto, na denúncia e na opção de **pausar a entidade**; se houver abuso, limite entra depois.
+- Fluxo: rascunho (pode ter data, local e vagas pendentes) → publicada (exige data de início; filtro Vettly no título/descrição; `block` não publica, `flag` vai para a fila do admin, como em `moderacao.ts`) → encerrada automático.
 - Todo evento mostra a entidade que o publicou (selo e link para o perfil).
-- Telas: lista por data (próximos, esta semana, por categoria), página do evento, painel "Eventos da minha entidade" para gestores.
+- Telas: lista por data (próximos, esta semana, por categoria), página do evento, painel "Eventos da minha entidade" para responsáveis.
 
 ### Ligas (Fase 1 perfil, Fase 2 seletivos)
 - Entidade `tipo = liga`; posts: `aviso` (texto curto), `evento` e `seletivo` (período de inscrição, requisitos, link).
-- Fluxo: aluno pede a liga (cadastro com nome, descrição, contato, comprovação de que representa a liga) → **pendente** → aprovador aprova/reprova com motivo → ativa. Só então publica.
-- Ações do aluno: seguir a liga, "quero participar" do seletivo (abre chat com o gestor), denunciar.
-- Telas: diretório de ligas, perfil da liga (sobre, membros que optaram por aparecer, seletivos abertos, próximos eventos), painel do gestor (membros, publicações).
+- Fluxo: aluno pede a liga (nome, descrição, contato, **coordenador do curso e comprovação**, ver acima) → **pendente** → aprovador aprova/reprova **com motivo registrado** → ativa. Só então publica.
+- Ações do aluno: seguir a liga, "quero participar" do seletivo (abre chat com o responsável), denunciar.
+- Telas: diretório de ligas, perfil da liga (sobre, membros que optaram por aparecer, seletivos abertos, próximos eventos), painel do responsável (membros, publicações).
 
 ### Projetos (Fase 1 perfil, Fase 2 vagas)
-- Entidade `tipo = projeto`; posts: `novidade` (aviso), `evento` e `vaga` (função, requisitos, carga horária, remunerada ou não, prazo).
+- Entidade `tipo = projeto`; posts: `novidade` (aviso), `evento` (igual ao da liga) e `vaga` (função, requisitos, carga horária, remunerada ou não, prazo).
 - Mesmo fluxo de aprovação. Diferença: foco em **vagas abertas** e categoria do projeto (extensão, pesquisa, social, cultural, empreendedorismo).
-- Telas: diretório de projetos com filtro "tem vaga aberta", perfil do projeto, painel do gestor.
+- Telas: diretório de projetos com filtro "tem vaga aberta", perfil do projeto, painel do responsável.
 
 ### Serviços (Fase 3, área própria, só modelada)
 - Perfil de prestador (categoria, descrição, faixa de preço em texto livre), criado por **aluno com e-mail institucional**; **pendente** até aprovação.
@@ -124,14 +165,16 @@ Motivo técnico contra: **nenhum que bloqueie**. Pontos de atenção: (1) as col
 ## 5. Moderação e antiabuso (valem para todas as áreas)
 - Texto passa por Vettly antes de publicar (reuso de `src/lib/moderacao.ts`; ampliar `TipoModerado`).
 - Denúncia nova do tipo `publicacao` e `entidade` na fila de `/admin/denuncias`.
-- Criar entidade: limite de 2 pedidos pendentes por aluno; conta com menos de 24 h não pede entidade; links externos só no campo próprio; aviso fixo "não pague adiantado" no Mercado.
+- Criar entidade: sem limite de eventos/criações por dia; mantida só a proteção da **fila do aprovador** (máximo 2 pedidos pendentes por aluno; sem pedir entidade com conta de menos de 24 h), que o Lucas pode vetar; links externos só no campo próprio; aviso fixo "não pague adiantado" no Mercado.
 - Entidade e prestador **pendentes** não aparecem no diretório. Reprovação sempre com motivo visível ao autor.
-- A publicação pertence à **entidade**: se o gestor perder o papel ou a conta for suspensa (migração 27), o que já foi publicado continua no ar e só quem foi suspenso deixa de poder publicar. Para tirar conteúdo do ar, pausa-se a entidade ou remove-se a publicação (denúncia/admin).
-- Entidade sem nenhum gestor ativo fica `pausada` automaticamente e entra na fila do aprovador.
+- A publicação pertence à **entidade**: se o responsável perder o papel ou a conta for suspensa (migração 27), o que já foi publicado continua no ar e só quem foi suspenso deixa de poder publicar. Para tirar conteúdo do ar, pausa-se a entidade ou remove-se a publicação (denúncia/admin).
+- Entidade sem nenhum responsável ativo fica `pausada` automaticamente (registrada em `entidade_decisoes` com motivo "sem responsável") e entra na fila do aprovador.
+- Risco aceito: sem limite diário, um responsável mal-intencionado pode publicar muito; a resposta é denunciar e **pausar a entidade** (ação do aprovador, com motivo).
 
 ## 6. Dados pessoais (LGPD) no novo modelo
-- Nenhum dado novo sensível. `interesses_publicacao` guarda o vínculo usuário–post só para contar e para o gestor de uma vaga/seletivo ver quem **pediu** para participar; "vou" é só contador.
-- Nome de membro no perfil da entidade só com `exibir_no_perfil = true` (opt-in).
+- Nenhum dado novo sensível. `interesses_publicacao` guarda o vínculo usuário–post só para contar e para o responsável por uma vaga/seletivo ver quem **pediu** para participar; "vou" é só contador.
+- Nome de membro no perfil da entidade só com `exibir_no_perfil = true`, que só passa a valer **depois do aceite do convite** (opt-in).
+- **Novos dados pessoais desta rodada:** (1) documento de comprovação de criação da entidade e (2) nome e contato do coordenador do curso (este é **terceiro**, que não é usuário e não consentiu no app). Ficam em bucket privado e tabela sem leitura pública, visíveis só ao aprovador, nunca exibidos em tela pública, com prazo de retenção (item 4) e acesso registrado. Finalidade: verificar que a liga/projeto existe antes de publicar. Base legal sugerida: legítimo interesse (prevenção a fraude), a confirmar na revisão jurídica. A Política de Privacidade precisa citar esses dois dados, a finalidade, o prazo e que o coordenador pode pedir a exclusão.
 - Conteúdo só para logados do campus; sem indexação por buscadores.
 - Termos e Privacidade precisam citar: entidades, eventos, prestadores, interesses, retenção de publicações encerradas (proposta: 12 meses depois de encerrar, depois anonimiza o autor) e a base legal de cada uso. Revisão jurídica antes de divulgar.
 - CPF/telefone/matrícula: ver `auditoria-dados-pessoais.md` (inclui o resultado da contagem no banco, só totais).
@@ -168,16 +211,17 @@ A troca de **texto na tela** é código e entra em branch (Fase 1, primeiro PR).
 | Fase | Entrega | Esforço |
 |---|---|---|
 | 0 | esta especificação, auditoria, lista de "sins", proposta de conteúdo | feito |
-| 1 | marca na tela + menu por áreas + **entidades (cadastro, aprovação, painel do gestor)** + Eventos + Mercado como aba | 8–11 dias |
+| 1 | marca na tela + menu por áreas + **entidades (pedido com comprovação em bucket privado, aprovação com motivo, painel do responsável, convites com aceite, selo "fictício")** + Eventos + Mercado como aba | 10–13 dias |
 | 2 | seletivos (ligas) e vagas (projetos), diretórios com filtros, chat com contexto genérico | 4–6 dias |
 | 3 | Serviços (aluno prestador, aprovação, chat) | 4–6 dias |
 
 ## 9. Decisões do Lucas incorporadas
-1 nome trocado na tela, domínio `mundinho.eokinha.com.br`, repo depois com "sim" por ação · 2 Mercado como aba, sem novidade · 3 áreas separadas: Eventos, Ligas, Projetos (+ Serviços como terceira área) · 4 piloto só Unijorge · 5 aprovador como papel · 6 prestador só aluno com e-mail institucional · 7 carga fria vence sozinha em 30/12; conteúdo novo só real e aprovado antes · 8 auditoria de CPF/telefone/matrícula e atualização de Termos/Privacidade · 9 conteúdo só para logados do campus · 10 **só entidades criam evento, seletivo e vaga; cada entidade tem perfil administrado pelos próprios membros** · 11 **acesso só de aluno com e-mail institucional; ex-aluno fora do escopo** · 12 ligas e projetos na mesma tabela `entidades` com campo `tipo`, telas separadas.
+1 nome trocado na tela, domínio `mundinho.eokinha.com.br`, repo depois com "sim" por ação · 2 Mercado como aba, sem novidade · 3 áreas separadas: Eventos, Ligas, Projetos (+ Serviços como terceira área) · 4 piloto só Unijorge · 5 aprovador como papel · 6 prestador só aluno com e-mail institucional · 7 carga fria vence sozinha em 30/12; conteúdo novo só real e aprovado antes · 8 auditoria de CPF/telefone/matrícula e atualização de Termos/Privacidade · 9 conteúdo só para logados do campus · 10 **só entidades criam evento, seletivo e vaga; cada entidade tem perfil administrado pelos próprios membros** · 11 **acesso só de aluno com e-mail institucional; ex-aluno fora do escopo** · 12 ligas e projetos na mesma tabela `entidades` com campo `tipo`, telas separadas · 13 **projetos também publicam eventos** · 14 **qualquer aluno verificado pede entidade, com contato do coordenador e comprovação em área privada; quem pede vira responsável e convida membros/responsáveis** · 15 **responsável administra; membro só aparece se aceitar** · 16 **sem limites 10/5** · 17 **aprovador inicial: Lucas; aprovar e reprovar registram motivo** · 18 **conteúdo inicial: ligas LACITE e NITE (dados só do Lucas ou públicos verificáveis), projetos fictícios rotulados, eventos "Lacite Opening" e "Carrer Day by Lacite" com data/local/vagas pendentes**.
 
 ## 10. Pontos que eu assumi (confirmar)
-a) **Projetos também publicam eventos**, não só ligas ("só entidades (ligas)" na mensagem; entendi entidade = liga ou projeto). Se for só liga, o evento de projeto sai e a Fase 1 diminui.
-b) **Quem pede a criação** de uma entidade é qualquer aluno verificado; ele vira o primeiro gestor depois da aprovação do aprovador, que confere a comprovação de que representa a liga/projeto.
-c) Gestor administra; membro só aparece no perfil (opt-in) e **não publica**.
-d) Limites iniciais de 10 eventos ativos e 5 criações por dia por entidade (ajustáveis).
-e) Quem será o(s) **aprovador(es)** (hoje assumo o Lucas, via `is_admin`).
+a) "Mesmas capacidades de publicação" para liga e projeto: ambas publicam **eventos**; **seletivo continua só de liga e vaga só de projeto**, como já estava no modelo (liberar nos dois tipos custa uma linha de regra).
+b) Convite de membro **e** de responsável só vale com o aceite do aluno convidado.
+c) O pedido de entidade dá ao solicitante o papel de responsável já no pedido, mas **nada publica nem aparece** antes da aprovação.
+d) Prazos de retenção da comprovação e do contato do coordenador (30 dias após reprovação, 12 meses após aprovação, 30 dias após encerrar, 90 dias se abandonado): proposta minha, a validar com revisão jurídica.
+e) Mantive só a proteção da fila do aprovador (2 pedidos pendentes por aluno, conta com 24 h); se o Lucas quiser sem nenhuma, saem.
+f) Nome do evento "Carrer Day by Lacite" fica **exatamente como o Lucas escreveu**, com aviso de "confirmar se é Career Day".

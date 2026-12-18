@@ -24,7 +24,9 @@ Branch de trabalho: `feat/mundinho-fase0` (só local; não foi enviada ao GitHub
 | B2 | Migração 37: `usuarios.vinculo`, `papeis_sistema`, `entidades`, `entidade_membros` | cria tabelas; baixo risco | testar em transação desfeita simulando aluno (padrão do repo), rodar advisors |
 | B3 | Migração 38: `publicacoes`, `eventos`, `interesses_publicacao` + RPCs e RLS | idem | idem |
 | B4 | Migração: `conversas` com contexto genérico (Fase 2) | altera tabela existente em uso | backup + teste com conversas reais |
-| B5 | Conceder o papel de **aprovador** a uma ou mais pessoas | quem recebe aprova ligas/projetos/prestadores | o Lucas diz quem (assumo ele mesmo, via `is_admin`) |
+| B5 | Papel de **aprovador** | decisão do Lucas: o aprovador inicial é **ele**, via `is_admin` (não precisa conceder nada). Outras pessoas só com "sim" novo | confirmar, só por leitura e com "sim", que a conta dele tem `is_admin` |
+| B7 | Criar o **bucket privado** `comprovacoes-entidades` no Supabase Storage (sem política pública) e a tabela `entidade_solicitacoes` | guarda comprovação e contato do coordenador (dados pessoais); precisa do job de retenção | bucket sem leitura pública, teste com arquivo fictício, revisão da Política de Privacidade |
+| B8 | Migração com `entidades.ficticio`, `entidade_decisoes` (log de motivos) e convites com aceite | cria colunas/tabelas novas; baixo risco | transação desfeita + advisors |
 | B6 | Remoção/anonimização de CPF, telefone, senha (D e E da auditoria) | **destrutivo** | backup + lista exata do que seria afetado |
 
 ## C. Carga fria: 180 anúncios (decisão 7)
@@ -47,7 +49,16 @@ GROUP BY l.id, l.nome, l.status ORDER BY l.id;
    - **C3:** apagar (irreversível sem backup): `DELETE FROM public.produtos WHERE loja_id BETWEEN 1 AND 5;` seguido de pausar as lojas 1–5.
 3. Backup antes de C2/C3: `pg_dump` das tabelas `lojas` e `produtos` filtrado por `loja_id` 1–5, mais o bucket de imagens (as fotos são CC0 e podem ser recriadas).
 4. **Decisão do Lucas (2026-12-18): C1**, deixar vencer. Nenhum `UPDATE`/`DELETE` será feito.
-5. Conteúdo novo (eventos e anúncios reais): ver `conteudo-inicial-proposto.md`. Nada é publicado antes do "sim" do Lucas por item; eu não crio conteúdo inventado em produção. Eventos agora só nascem de entidades aprovadas.
+5. Conteúdo novo (ligas LACITE e NITE, projetos fictícios rotulados, eventos "Lacite Opening" e "Carrer Day by Lacite" com data/local/vagas pendentes, anúncios reais): ver `conteudo-inicial-proposto.md`. Nada é publicado antes do "sim" do Lucas por item; eu não crio conteúdo inventado em produção. Eventos agora só nascem de entidades aprovadas.
+
+## C2. Inserir conteúdo inicial em produção (cada linha é um "sim")
+
+| # | Ação | Observação |
+|---|---|---|
+| C-i1 | Inserir os **projetos fictícios** (`ficticio = true`, selo em toda tela) | o Lucas aprova nomes e quantidade; remoção em um comando |
+| C-i2 | Inserir os dois eventos da LACITE como **rascunho**, com data/local/vagas pendentes | só depois de a LACITE estar aprovada |
+| C-i3 | Aprovar LACITE e NITE (feito pelo Lucas no app, com motivo) | ação dele, não minha |
+| C-i4 | Publicar cada evento quando houver data | por evento |
 
 ## D. Publicação
 
