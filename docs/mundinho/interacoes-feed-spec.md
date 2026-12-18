@@ -1,0 +1,59 @@
+# Curtidas e comentários no feed do Mundinho
+
+Estado: **proposta + rascunho de migração (`db/migrations/38_curtidas_comentarios_feed.sql`), nada aplicado, nada testado no banco.**
+Ligada à home B (`home-b-spec.md`): o feed "Novidades do campus" ganha interação, mas o conteúdo continua controlado.
+
+## Decisões do Lucas
+
+| Pergunta | Resposta |
+|---|---|
+| Quem publica no feed? | Só conteúdo controlado: eventos, vagas e afins vindos das entidades (liga, núcleo, projeto). **Aluno não cria post.** |
+| O que o aluno faz? | **Curte e comenta.** |
+| Comentário aparece quando? | **Na hora**, com denúncia (e ocultação por denúncia). |
+| Quais itens na v1? | **Eventos e vagas** (tabela `publicacoes`). Ligas novas e serviços ficam sem interação por enquanto. |
+| Banco | **Fica no Postgres/Supabase** (sem Firebase): relações, RLS por campus e moderação já existem. |
+
+## Regras
+
+- Só aluno **ativo** e do **mesmo campus** da publicação interage (`exigir_aluno_ativo` + `publicacao_visivel`). Visitante não vê nem chama nada.
+- Só publicação **publicada**, tipo `evento` ou `vaga`.
+- **Curtida:** uma por aluno e publicação; curtir de novo não duplica. Ninguém lê a lista de quem curtiu, só a contagem e se **eu** curti.
+- **Comentário:** 1 a 500 caracteres, **sem link**, 30 por aluno por dia, 10 segundos entre um e outro. Sem foto, sem resposta em árvore (lista simples, mais novo primeiro, 20 por vez).
+- **Nome exibido** do autor: o mesmo nome público que já aparece nas perguntas dos anúncios (`lojas.nome`).
+- **Moderação**
+  - Autor apaga o próprio comentário.
+  - Admin, aprovador do campus e **responsável da entidade** ocultam comentários nas publicações da própria entidade.
+  - Qualquer aluno denuncia (10 por dia, não denuncia o próprio). **3 denúncias abertas de alunos diferentes ocultam o comentário sozinho** até alguém revisar.
+  - A denúncia guarda uma cópia do texto, para existir prova mesmo se o autor apagar.
+- Conta bloqueada: os comentários dela somem da lista e ela não interage.
+- Item **fictício** aceita curtida e comentário (para testar). `docs/mundinho/remover-ficticios.sql` apaga tudo em cascata.
+
+## Banco (migração 38, rascunho)
+
+| Tabela | Para quê | Acesso direto |
+|---|---|---|
+| `curtidas_publicacao` | (publicação, aluno) | nenhum |
+| `comentarios_publicacao` | texto, status `publicado`/`oculto`, quem ocultou | nenhum |
+| `denuncias_comentario_publicacao` | fila de denúncias, com cópia do texto | nenhum |
+
+Tudo passa por funções `SECURITY DEFINER`, liberadas só para `authenticated`:
+`curtir_publicacao`, `interacoes_das_publicacoes` (contagens de até 60 itens numa chamada), `comentar_publicacao`, `comentarios_da_publicacao`, `excluir_meu_comentario_publicacao`, `ocultar_comentario_publicacao`, `denunciar_comentario_publicacao`.
+
+Desfazer: `docs/mundinho/rollback-38.sql` (apaga as 3 tabelas e as funções; apaga as curtidas e comentários gravados).
+
+## Telas (depois da migração aplicada)
+
+- `CardEvento` e `CardVaga` no feed ganham um rodapé: botão **Curtir** (coração, com contagem) e **Comentar** (balão, com contagem). Alvo de toque de 44px, `aria-pressed` no curtir.
+- Curtir: atualiza na hora na tela e confirma no servidor; se falhar, volta o estado e avisa.
+- Comentar: abre a lista **no próprio card** (sem trocar de página), com campo de texto (contador de 500) e botão principal "Comentar". "Ver mais comentários" busca os próximos 20. Cada comentário tem "Denunciar" (de outros) ou "Apagar" (meu), e "Ocultar" para o moderador.
+- Contagens do feed vêm de **uma** chamada `interacoes_das_publicacoes` por página de 20.
+- Os carrosséis da home **não** ganham curtida nem comentário (só o feed).
+
+## Pendências e riscos (honestos)
+
+1. **SQL não testado.** Não há Postgres neste servidor. Antes de aplicar: rodar a migração numa transação com `ROLLBACK` ou num branch do Supabase (branch pode ter custo, precisa de "sim"), com dados fictícios, e conferir também que `anon` não executa nada.
+2. **Fila de denúncias do admin:** as denúncias novas ficam em tabela própria. A tela de admin de hoje (`admin_listar_denuncias`) **não** as mostra ainda; precisa de uma função/tela de admin (ou unificar com a tabela `denuncias`, o que altera função existente).
+3. **Filtro de link** é uma expressão simples (`http://`, `www.`, `.com`, `.br`): pode barrar texto legítimo e deixar passar disfarce. Ajustável depois de ver o uso real.
+4. **LGPD:** comentário é dado pessoal do aluno. Falta prever no texto da Política de Privacidade (revisão jurídica já pendente) e definir retenção dos comentários ocultos/denunciados.
+5. **Notificar** o responsável da entidade sobre comentário novo ou denúncia: fora da v1.
+6. **Ordem de entrega:** (a) testar e aplicar a 38 com "sim", (b) funções de consulta em `src/lib`, com testes, (c) componentes, (d) preview para o Lucas validar logado.
