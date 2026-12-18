@@ -1,6 +1,6 @@
 # Curtidas e comentários no feed do Mundinho
 
-Estado: **rascunho de migração (`db/migrations/38_curtidas_comentarios_feed.sql`) e telas prontas no código; migração NÃO aplicada e SQL NÃO testado no banco.**
+Estado: **migração 38 (`db/migrations/38_curtidas_comentarios_feed.sql`) aplicada no Supabase de produção em 18/12/2026 a pedido do Lucas, depois de testada numa transação desfeita; telas prontas no código. Desfazer: `docs/mundinho/rollback-38.sql`.**
 Enquanto a 38 não estiver no banco, o feed funciona como antes e os botões de curtir e comentar simplesmente não aparecem (a consulta de contagens falha em silêncio).
 Ligada à home B (`home-b-spec.md`): o feed "Novidades do campus" ganha interação, mas o conteúdo continua controlado.
 
@@ -29,7 +29,7 @@ Ligada à home B (`home-b-spec.md`): o feed "Novidades do campus" ganha interaç
 - Conta bloqueada: os comentários dela somem da lista e ela não interage.
 - Item **fictício** aceita curtida e comentário (para testar). `docs/mundinho/remover-ficticios.sql` apaga tudo em cascata.
 
-## Banco (migração 38, rascunho)
+## Banco (migração 38, aplicada)
 
 | Tabela | Para quê | Acesso direto |
 |---|---|---|
@@ -56,11 +56,12 @@ Desfazer: `docs/mundinho/rollback-38.sql` (apaga as 3 tabelas e as funções; ap
 - `src/lib/interacoes-queries.ts`: chamadas às 7 funções da migração 38 (contagens em pedaços de 60).
 - `src/components/home/BarraInteracao.tsx` (Curtir e Comentar com contagens) e `ComentariosPublicacao.tsx` (lista de 20 em 20, comentar, apagar, denunciar com motivo, ocultar para moderador).
 - `CardEvento` e `CardVaga` aceitam `rodape`; `CardFeed` só coloca a barra quando o banco devolveu as contagens; `FeedHome` pede as contagens de cada página de itens (uma chamada).
-- Não confere ainda: o comportamento com o banco real (depende da migração 38) e o visual logado.
+- Testado no banco (transação desfeita, com alunos e publicação fictícios): curtir duas vezes sem duplicar, contagens, comentar, bloqueio de 2 comentários seguidos, de link, de texto vazio e de publicação inexistente, listar, não denunciar o próprio, denúncia duplicada ignorada, apagar o próprio, `anon` sem acesso a nada, `authenticated` sem acesso direto às tabelas. Achado e corrigido: `lojas.nome` é `varchar`, a função de listar precisou de `::text`.
+- Não confere ainda: o visual logado e o fluxo completo pelo navegador (ocultar por moderador e ocultar automático com 3 denúncias não foram exercitados).
 
 ## Pendências e riscos (honestos)
 
-1. **SQL não testado.** Não há Postgres neste servidor. Antes de aplicar: rodar a migração numa transação com `ROLLBACK` ou num branch do Supabase (branch pode ter custo, precisa de "sim"), com dados fictícios, e conferir também que `anon` não executa nada.
+1. **Backup:** a migração só cria tabelas e funções novas (nada existente mudou), e o desfazer está em `rollback-38.sql`. Conferir backup/PITR do Supabase segue pendente com o Lucas.
 2. **Fila de denúncias do admin:** as denúncias novas ficam em tabela própria. A tela de admin de hoje (`admin_listar_denuncias`) **não** as mostra ainda; precisa de uma função/tela de admin (ou unificar com a tabela `denuncias`, o que altera função existente).
 3. **Filtro de link** é uma expressão simples (`http://`, `www.`, `.com`, `.br`): pode barrar texto legítimo e deixar passar disfarce. Ajustável depois de ver o uso real.
 4. **LGPD:** comentário é dado pessoal do aluno. Falta prever no texto da Política de Privacidade (revisão jurídica já pendente) e definir retenção dos comentários ocultos/denunciados.

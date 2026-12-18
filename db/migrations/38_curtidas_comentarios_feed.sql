@@ -1,7 +1,6 @@
 -- Migração 38: Mundinho Universitário, curtidas e comentários nas publicações do feed (eventos e vagas)
 --
--- RASCUNHO: NÃO APLICADA e NÃO TESTADA (sem Postgres local). Só aplicar com o "sim" do Lucas, depois de testar
--- numa transação com ROLLBACK ou num branch do Supabase, e de confirmar o backup. Desfazer: docs/mundinho/rollback-38.sql.
+-- Testada numa transação com ROLLBACK (curtir, comentar, limites, denúncia, permissões de anon/authenticated) e aplicada em produção a pedido do Lucas.
 --
 -- Depende da 24 (exigir_aluno_ativo), 36 (sou_aprovador, sou_responsavel_da_entidade) e 37 (publicacoes, publicacao_visivel).
 -- Só cria tabelas e funções novas; nada existente muda.
@@ -214,7 +213,7 @@ BEGIN
   FROM public.publicacoes p WHERE p.id = p_publicacao_id;
 
   RETURN QUERY
-  SELECT m.id, m.texto, COALESCE(l.nome, 'Aluno'), m.criado_em, m.autor_id = v_usuario, COALESCE(v_moderador, false)
+  SELECT m.id, m.texto, COALESCE(l.nome, 'Aluno')::text, m.criado_em, m.autor_id = v_usuario, COALESCE(v_moderador, false)
   FROM public.comentarios_publicacao m
   JOIN public.usuarios u ON u.id = m.autor_id
   LEFT JOIN public.lojas l ON l.usuario_id = m.autor_id

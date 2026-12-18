@@ -12,7 +12,7 @@ import {
   type MotivoDenuncia,
 } from "@/lib/interacoes";
 
-// PGRST202 = função não existe (migração 38 ainda não aplicada): esperado, sem barulho no console
+// PGRST202 = função não existe (migração 38 ausente, por exemplo em outro ambiente): esperado, sem barulho no console
 const FUNCAO_AUSENTE = "PGRST202";
 
 export async function getInteracoes(client: SupabaseClient, ids: string[]): Promise<Record<string, Interacao>> {
